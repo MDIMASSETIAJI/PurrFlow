@@ -17,31 +17,11 @@ export const ArtikelView: React.FC = () => {
 
   return (
     <article className="max-w-4xl mx-auto bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 lg:p-14 text-slate-800 leading-relaxed font-sans">
-      {/* 1. Header Artikel Ilmiah */}
-      <header className="pb-8 border-b border-slate-200">
-        <div className="flex items-center gap-2 text-xs font-bold text-sky-600 uppercase tracking-widest mb-3">
-          <span>Praktikum Internet of Things (IoT)</span>
-          <span>&bull;</span>
-          <span>Semester 5</span>
-        </div>
-
-        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight leading-tight mb-4">
+      {/* 1. Header Artikel */}
+      <header className="pb-6 border-b border-slate-200">
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight leading-tight">
           PurrFlow: Rekayasa Sistem Smart Pet Water Dispenser Berbasis ESP32, MQTT HiveMQ, Next.js, dan SQLite Lokal
         </h1>
-
-        <div className="flex flex-wrap items-center gap-y-2 gap-x-4 text-xs text-slate-500 font-medium">
-          <div>
-            Penulis: <span className="font-bold text-slate-800">Muhammad Dimas Setiaji</span>
-          </div>
-          <span>&bull;</span>
-          <div>
-            Topik: <span className="font-bold text-slate-800">Smart Home & Automation</span>
-          </div>
-          <span>&bull;</span>
-          <div>
-            Status: <span className="font-bold text-emerald-600">Selesai & Teruji</span>
-          </div>
-        </div>
       </header>
 
       {/* 2. Isi Artikel */}
