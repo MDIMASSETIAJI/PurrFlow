@@ -197,13 +197,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </span>
           </div>
 
-          {/* Kolom 2: Air Mangkuk (Sensor Water Level Merah) */}
+          {/* Kolom 2: Air Mangkuk (Sensor Water Level) */}
           <div className="flex flex-col items-center justify-center text-center px-4 pt-6 md:pt-0">
             <span className="text-sm font-bold text-slate-800">
               Air Mangkuk
             </span>
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200 mt-1 mb-2">
-              Sensor Water Level Merah
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-800 border border-sky-200 mt-1 mb-2">
+              Sensor Water Level
             </span>
 
             <div className="my-1 flex flex-col items-center">
@@ -263,7 +263,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
 
             <span className="text-[11px] text-slate-400 mt-2">
-              Kapasitas Mangkuk 300 ml (Sensor Merah)
+              Kapasitas Mangkuk 300 ml (Sensor Water Level)
             </span>
           </div>
 
@@ -444,7 +444,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               </div>
 
               <div>
-                <span className="text-slate-400 block mb-0.5">Air mangkuk (Sensor Merah)</span>
+                <span className="text-slate-400 block mb-0.5">Air mangkuk (Sensor Water Level)</span>
                 <span className="text-sm font-black text-emerald-600 block">
                   {isMangkukAman ? "Aman & Siap Minum" : "Perlu Refill"}
                 </span>
