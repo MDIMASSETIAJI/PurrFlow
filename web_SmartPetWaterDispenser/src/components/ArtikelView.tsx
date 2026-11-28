@@ -70,12 +70,12 @@ export const ArtikelView: React.FC = () => {
             </a>
 
             <a
-              href="/Flowchart_ESP32_PurrFlow.svg"
-              download="Flowchart_ESP32_PurrFlow.svg"
+              href="/Flowchart_ESP32_PurrFlow.png"
+              download="Flowchart_ESP32_PurrFlow.png"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-700/60 hover:bg-sky-700 text-white font-bold text-xs border border-white/20 transition-all"
             >
               <Download className="w-4 h-4" />
-              Unduh Vektor SVG
+              Unduh Gambar PNG
             </a>
 
             <a
@@ -387,11 +387,11 @@ export const ArtikelView: React.FC = () => {
                   <ExternalLink className="w-3.5 h-3.5" /> Buka Layar Penuh
                 </a>
                 <a
-                  href="/Flowchart_ESP32_PurrFlow.svg"
-                  download="Flowchart_ESP32_PurrFlow.svg"
+                  href="/Flowchart_ESP32_PurrFlow.png"
+                  download="Flowchart_ESP32_PurrFlow.png"
                   className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center gap-1.5 transition"
                 >
-                  <Download className="w-3.5 h-3.5" /> Download SVG
+                  <Download className="w-3.5 h-3.5" /> Download PNG
                 </a>
               </div>
             </div>
@@ -399,7 +399,7 @@ export const ArtikelView: React.FC = () => {
             {/* Embedded High-Resolution Flowchart Image */}
             <div className="border border-slate-200 rounded-xl bg-slate-50 p-2 overflow-hidden flex justify-center">
               <img
-                src="/Flowchart_ESP32_PurrFlow.svg"
+                src="/Flowchart_ESP32_PurrFlow.png"
                 alt="Flowchart ESP32 PurrFlow"
                 className="max-h-[600px] w-auto object-contain rounded-lg shadow-xs"
               />
