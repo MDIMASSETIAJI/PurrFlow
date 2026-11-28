@@ -16,7 +16,7 @@ export const ArtikelView: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
   return (
-    <article className="max-w-4xl mx-auto bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 lg:p-14 text-slate-800 leading-relaxed font-sans">
+    <article className="max-w-4xl mx-auto bg-white rounded-[28px] border border-slate-200 shadow-sm p-6 sm:p-10 lg:p-14 text-slate-800 leading-relaxed font-sans">
       {/* 1. Header Artikel */}
       <header className="pb-6 border-b border-slate-200">
         <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight leading-tight">

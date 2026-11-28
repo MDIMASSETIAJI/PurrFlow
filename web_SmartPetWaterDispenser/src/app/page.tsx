@@ -69,7 +69,7 @@ export default function PurrFlowApp() {
   }, [loadDatabaseData]);
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col md:flex-row text-slate-800 antialiased font-sans">
+    <div className="min-h-screen bg-slate-100/70 flex flex-col md:flex-row text-slate-800 antialiased font-sans">
       
       {/* Mobile Top App Bar */}
       <div className="md:hidden m-3 bg-sky-500 text-white rounded-2xl px-4 py-3 flex items-center justify-between sticky top-3 z-40 shadow-md shadow-sky-500/20 border border-sky-400/30">
