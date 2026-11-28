@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import {
   BookOpen,
   Cpu,
-  Layers,
   GitBranch,
   Wrench,
   Download,
@@ -12,12 +11,9 @@ import {
   CheckCircle2,
   AlertTriangle,
   Zap,
-  Activity,
   Droplets,
   BellRing,
   ShieldCheck,
-  FileText,
-  Github,
   ZoomIn,
   ZoomOut,
   Maximize2,
@@ -46,65 +42,12 @@ export const ArtikelView: React.FC = () => {
       {/* 1. Header Banner / Hero */}
       <div className="bg-gradient-to-r from-sky-600 via-sky-500 to-sky-600 rounded-3xl p-6 sm:p-8 text-white shadow-lg shadow-sky-900/10 border border-sky-400/30 relative overflow-hidden">
         <div className="relative z-10">
-          <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-[11px] font-extrabold uppercase tracking-wider">
-              Jurnal Praktikum IoT
-            </span>
-            <span className="px-3 py-1 rounded-full bg-sky-400/40 text-sky-100 text-[11px] font-bold">
-              Semester 5 &bull; PurrFlow v2.0
-            </span>
-            <span className="px-3 py-1 rounded-full bg-emerald-400/30 text-emerald-100 text-[11px] font-bold flex items-center gap-1">
-              <CheckCircle2 className="w-3.5 h-3.5" /> Teruji & Siap Presentasi
-            </span>
-          </div>
-
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white mb-2 leading-tight">
             Dokumentasi & Artikel Rekayasa PurrFlow
           </h1>
-          <p className="text-sm sm:text-base text-sky-100 max-w-3xl leading-relaxed mb-6 font-medium">
+          <p className="text-sm sm:text-base text-sky-100 max-w-3xl leading-relaxed font-medium">
             Pengembangan Sistem Smart Pet Water Dispenser Otomatis Berbasis ESP32, MQTT HiveMQ, Next.js, dan SQLite Lokal dengan Monitoring Ganda & Proteksi Kering.
           </p>
-
-          {/* Action Links & Downloads */}
-          <div className="flex flex-wrap items-center gap-3">
-            <a
-              href="/Flowchart_ESP32_PurrFlow.png"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-sky-600 hover:bg-sky-50 font-bold text-xs shadow-md transition-all transform hover:-translate-y-0.5"
-            >
-              <ExternalLink className="w-4 h-4" />
-              Buka Gambar Flowchart
-            </a>
-
-            <a
-              href="/Flowchart_ESP32_PurrFlow.png"
-              download="Flowchart_ESP32_PurrFlow.png"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-700/60 hover:bg-sky-700 text-white font-bold text-xs border border-white/20 transition-all"
-            >
-              <Download className="w-4 h-4" />
-              Unduh Gambar PNG
-            </a>
-
-            <a
-              href="/DOKUMENTASI_PENGEMBANGAN_PROYEK.md"
-              download="DOKUMENTASI_PENGEMBANGAN_PROYEK.md"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-700/60 hover:bg-sky-700 text-white font-bold text-xs border border-white/20 transition-all"
-            >
-              <FileText className="w-4 h-4" />
-              Unduh Berkas .MD
-            </a>
-
-            <a
-              href="https://github.com/MDIMASSETIAJI/PurrFlow"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-900 text-white font-bold text-xs border border-white/10 transition-all ml-auto"
-            >
-              <Github className="w-4 h-4" />
-              GitHub Repo
-            </a>
-          </div>
         </div>
 
         {/* Decorative Water Ripple background circles */}
