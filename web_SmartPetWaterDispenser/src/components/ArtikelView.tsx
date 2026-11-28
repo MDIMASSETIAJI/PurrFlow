@@ -60,13 +60,13 @@ export const ArtikelView: React.FC = () => {
           {/* Action Links & Downloads */}
           <div className="flex flex-wrap items-center gap-3">
             <a
-              href="/Flowchart_ESP32.html"
+              href="/Flowchart_ESP32_PurrFlow.png"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-sky-600 hover:bg-sky-50 font-bold text-xs shadow-md transition-all transform hover:-translate-y-0.5"
             >
               <ExternalLink className="w-4 h-4" />
-              Buka Flowchart Interaktif
+              Buka Gambar Flowchart
             </a>
 
             <a
@@ -379,12 +379,12 @@ export const ArtikelView: React.FC = () => {
 
               <div className="flex items-center gap-2">
                 <a
-                  href="/Flowchart_ESP32.html"
+                  href="/Flowchart_ESP32_PurrFlow.png"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs flex items-center gap-1.5 transition"
                 >
-                  <ExternalLink className="w-3.5 h-3.5" /> Buka Layar Penuh
+                  <ExternalLink className="w-3.5 h-3.5" /> Buka Tab Baru
                 </a>
                 <a
                   href="/Flowchart_ESP32_PurrFlow.png"
