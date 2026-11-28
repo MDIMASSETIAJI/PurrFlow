@@ -123,7 +123,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   return (
     <div className="space-y-6">
       {/* 1. Top Main Card (Air Cadangan, Air Mangkuk, Kontrol Pompa) */}
-      <section className="bg-white rounded-[28px] border border-slate-200/80 shadow-md shadow-slate-200/50 hover:shadow-lg transition-all duration-300 p-6 sm:p-8">
+      <section className="bg-white rounded-[28px] border border-slate-200/90 shadow-xl shadow-slate-900/10 hover:shadow-2xl hover:shadow-slate-900/15 transition-all duration-300 p-6 sm:p-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center divide-y md:divide-y-0 md:divide-x divide-slate-200">
           
           {/* Kolom 1: Air Cadangan (Sensor Ultrasonik SRF05) */}
@@ -362,7 +362,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
         {/* Kolom Kiri: Konsumsi Air Mingguan (ml) */}
-        <div className="lg:col-span-2 bg-white rounded-[28px] border border-slate-200/80 shadow-md shadow-slate-200/50 hover:shadow-lg transition-all duration-300 p-6 sm:p-7">
+        <div className="lg:col-span-2 bg-white rounded-[28px] border border-slate-200/90 shadow-xl shadow-slate-900/10 hover:shadow-2xl hover:shadow-slate-900/15 transition-all duration-300 p-6 sm:p-7">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <TrendingUp className="w-4 h-4 text-sky-500" />
@@ -426,7 +426,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </div>
 
         {/* Kolom Kanan: Status Ringkasan Hidrasi */}
-        <div className="bg-white rounded-[28px] border border-slate-200/80 shadow-md shadow-slate-200/50 hover:shadow-lg transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between">
+        <div className="bg-white rounded-[28px] border border-slate-200/90 shadow-xl shadow-slate-900/10 hover:shadow-2xl hover:shadow-slate-900/15 transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2 mb-4">
               <Droplet className="w-4 h-4 text-sky-500" />
@@ -468,7 +468,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       </div>
 
       {/* 3. Bottom Card: Tabel Log Riwayat Minum Kucing */}
-      <section className="bg-white rounded-[28px] border border-slate-200/80 shadow-md shadow-slate-200/50 hover:shadow-lg transition-all duration-300 p-6 sm:p-7 overflow-hidden">
+      <section className="bg-white rounded-[28px] border border-slate-200/90 shadow-xl shadow-slate-900/10 hover:shadow-2xl hover:shadow-slate-900/15 transition-all duration-300 p-6 sm:p-7 overflow-hidden">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
             <History className="w-4 h-4 text-sky-500" />

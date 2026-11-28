@@ -30,11 +30,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
   ];
 
   return (
-    <aside className="w-60 lg:w-64 bg-sky-500 rounded-[32px] flex flex-col justify-between shrink-0 h-full p-5 select-none shadow-xl shadow-sky-500/25 border border-sky-400/40 text-white">
+    <aside className="w-60 lg:w-64 bg-sky-500 rounded-[32px] flex flex-col justify-between shrink-0 h-full p-5 select-none shadow-2xl shadow-sky-900/35 border border-sky-400/50 text-white">
       <div>
         {/* Logo PurrFlow: Paw Icon + Droplet */}
         <div className="flex items-center gap-3 mb-8 px-1">
-          <div className="w-10 h-10 rounded-2xl bg-white text-sky-500 flex items-center justify-center shadow-md shadow-sky-900/15">
+          <div className="w-10 h-10 rounded-2xl bg-white text-sky-500 flex items-center justify-center shadow-lg shadow-sky-950/25">
             <PawPrint className="w-5 h-5 fill-current stroke-[2]" />
           </div>
           <div>
@@ -58,7 +58,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 onClick={() => onTabChange(item.id)}
                 className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-xs font-extrabold transition-all text-left ${
                   isActive
-                    ? "bg-white text-sky-600 shadow-md shadow-sky-900/15"
+                    ? "bg-white text-sky-600 shadow-lg shadow-sky-950/20"
                     : "text-sky-100 hover:text-white hover:bg-white/15"
                 }`}
               >
@@ -72,7 +72,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       {/* Bottom Server Connection Status */}
       <div className="pt-4 border-t border-sky-400/40">
-        <div className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-white/15 backdrop-blur-md border border-white/20 text-white text-xs shadow-2xs">
+        <div className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-white/15 backdrop-blur-md border border-white/20 text-white text-xs shadow-md shadow-sky-950/20">
           <Wifi className={`w-3.5 h-3.5 shrink-0 ${mqttConnected ? "text-emerald-300" : "text-rose-300"}`} />
           <div className="text-[11px] leading-tight">
             <span className="text-sky-100/80 block text-[10px] font-medium">Koneksi Server:</span>
