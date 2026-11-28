@@ -61,7 +61,7 @@ Buka browser di [http://localhost:3000](http://localhost:3000).
   ```bash
   node scripts/simulate_esp32.js
   ```
-- **Skema Supabase**:
-  Tersedia di file `supabase_schema.sql` untuk dijalankan di SQL Editor Supabase.
+- **Database Lokal**:
+  Menggunakan **SQLite lokal (`better-sqlite3`)** yang tersimpan di `data/purrflow.db`, otomatis terisi tabel dan data dummy saat aplikasi pertama kali dijalankan tanpa setup manual.
 - **Firmware Mikrokontroler**:
   Tersedia di file `firmware_esp32_example.ino` untuk di-flash ke modul ESP32.

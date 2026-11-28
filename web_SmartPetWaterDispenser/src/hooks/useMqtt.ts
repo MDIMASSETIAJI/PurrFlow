@@ -87,7 +87,7 @@ export function useMqtt() {
 
       if (topic === TELEMETRY_TOPIC) {
         try {
-          // Otomatis simpan data telemetri yang masuk ke MySQL XAMPP
+          // Otomatis simpan data telemetri yang masuk ke SQLite lokal melalui API Next.js
           fetch("/api/telemetry", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

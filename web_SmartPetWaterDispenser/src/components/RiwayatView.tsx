@@ -133,7 +133,7 @@ export const RiwayatView: React.FC<RiwayatViewProps> = ({
                   Belum Ada Data Konsumsi Mingguan
                 </span>
                 <p className="text-[11px] text-slate-400 max-w-sm">
-                  Grafik akan terbentuk otomatis saat kucing minum atau saat data diinput ke tabel <code>water_logs</code> MySQL XAMPP.
+                  Grafik akan terbentuk otomatis saat kucing minum atau saat data tercatat di tabel <code>water_logs</code> database SQLite lokal.
                 </p>
               </div>
             )}
@@ -250,10 +250,10 @@ export const RiwayatView: React.FC<RiwayatViewProps> = ({
                     <div className="flex flex-col items-center justify-center gap-1.5">
                       <Database className="w-7 h-7 text-slate-300" />
                       <span className="text-xs font-bold text-slate-600">
-                        Belum ada riwayat minum di database MySQL
+                        Belum ada riwayat minum di database lokal
                       </span>
                       <span className="text-[11px] text-slate-400 max-w-sm">
-                        Data riwayat dari tabel <code>water_logs</code> (XAMPP <code>db_purrflow</code>) akan muncul di sini secara real-time. Anda juga dapat menekan tombol &ldquo;Catat Minum&rdquo; di atas untuk menguji input data.
+                        Data riwayat dari tabel <code>water_logs</code> (SQLite lokal <code>purrflow.db</code>) akan muncul di sini secara real-time. Anda juga dapat menekan tombol &ldquo;Catat Minum&rdquo; di atas untuk menguji input data.
                       </span>
                     </div>
                   </td>

@@ -51,7 +51,7 @@ export const SistemAlatView: React.FC<SistemAlatViewProps> = ({
     };
 
     try {
-      // 1. Simpan ke database MySQL XAMPP & memori lokal melalui API
+      // 1. Simpan ke database SQLite lokal melalui API Next.js
       await fetch("/api/telemetry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

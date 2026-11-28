@@ -59,7 +59,7 @@ export default function PurrFlowApp() {
       loadDatabaseData();
     });
 
-    // Polling periodik (setiap 4 detik) untuk auto-sinkronisasi database MySQL XAMPP
+    // Polling periodik (setiap 4 detik) untuk auto-sinkronisasi database SQLite lokal
     const timer = setInterval(() => {
       loadDatabaseData();
     }, 4000);
