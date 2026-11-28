@@ -18,12 +18,20 @@ import {
   ShieldCheck,
   FileText,
   Github,
+  ZoomIn,
+  ZoomOut,
+  Maximize2,
+  RotateCcw,
+  X,
 } from "lucide-react";
 
 export const ArtikelView: React.FC = () => {
   const [activeSection, setActiveSection] = useState<
     "abstrak" | "hardware" | "pompa" | "flowchart" | "troubleshoot"
   >("abstrak");
+
+  const [zoomLevel, setZoomLevel] = useState<number>(100);
+  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
   const sections = [
     { id: "abstrak", label: "Abstrak & Latar Belakang", icon: BookOpen },
@@ -366,18 +374,26 @@ export const ArtikelView: React.FC = () => {
       {activeSection === "flowchart" && (
         <div className="space-y-6">
           <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+            {/* Header info & action buttons */}
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-slate-100">
               <div>
                 <h3 className="text-base font-extrabold text-slate-800 flex items-center gap-2">
                   <GitBranch className="w-5 h-5 text-sky-500" />
                   Diagram Alir (Flowchart) Logika ESP32
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  Visualisasi alur eksekusi void setup() dan void loop() mikrokontroler
+                  Visualisasi alur eksekusi void setup() dan void loop() mikrokontroler (Resolusi Penuh 1500 &times; 5200 px)
                 </p>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  onClick={() => setIsModalOpen(true)}
+                  className="px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 font-bold text-xs flex items-center gap-1.5 transition"
+                  title="Perbesar Layar Penuh"
+                >
+                  <Maximize2 className="w-3.5 h-3.5" /> Layar Penuh
+                </button>
                 <a
                   href="/Flowchart_ESP32_PurrFlow.png"
                   target="_blank"
@@ -396,13 +412,61 @@ export const ArtikelView: React.FC = () => {
               </div>
             </div>
 
-            {/* Embedded High-Resolution Flowchart Image */}
-            <div className="border border-slate-200 rounded-xl bg-slate-50 p-2 overflow-hidden flex justify-center">
-              <img
-                src="/Flowchart_ESP32_PurrFlow.png"
-                alt="Flowchart ESP32 PurrFlow"
-                className="max-h-[600px] w-auto object-contain rounded-lg shadow-xs"
-              />
+            {/* Interactive Zoom Control Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 mb-4 text-xs">
+              <div className="flex items-center gap-1.5 font-bold text-slate-700">
+                <span className="text-slate-500 text-[11px] font-medium mr-1">Skala Tampilan:</span>
+                <button
+                  onClick={() => setZoomLevel((prev) => Math.max(50, prev - 25))}
+                  className="p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 shadow-2xs transition disabled:opacity-40"
+                  disabled={zoomLevel <= 50}
+                  title="Perkecil (-25%)"
+                >
+                  <ZoomOut className="w-4 h-4" />
+                </button>
+                <span className="px-2.5 py-1 rounded-md bg-white border border-slate-200 font-mono text-sky-700 font-extrabold shadow-2xs min-w-[54px] text-center">
+                  {zoomLevel}%
+                </span>
+                <button
+                  onClick={() => setZoomLevel((prev) => Math.min(200, prev + 25))}
+                  className="p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 shadow-2xs transition disabled:opacity-40"
+                  disabled={zoomLevel >= 200}
+                  title="Perbesar (+25%)"
+                >
+                  <ZoomIn className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={() => setZoomLevel(100)}
+                  className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 font-bold text-[11px] shadow-2xs transition flex items-center gap-1 ml-1"
+                  title="Reset ke Ukuran Nyaman (100%)"
+                >
+                  <RotateCcw className="w-3 h-3" /> Reset (100%)
+                </button>
+              </div>
+
+              <div className="text-[11px] text-slate-500 font-medium hidden sm:block">
+                💡 Gulir ke bawah di dalam kotak untuk membaca seluruh alur logika
+              </div>
+            </div>
+
+            {/* Full High-Resolution Scrollable Canvas */}
+            <div className="border border-slate-200 rounded-2xl bg-slate-100/50 p-4 sm:p-6 overflow-auto max-h-[750px] shadow-inner relative flex justify-center">
+              <div
+                style={{
+                  width: `${Math.round(zoomLevel * 9)}px`,
+                  maxWidth: "none",
+                  transition: "width 0.15s ease-out",
+                }}
+                className="shrink-0 flex justify-center"
+              >
+                <img
+                  src="/Flowchart_ESP32_PurrFlow.png"
+                  alt="Flowchart ESP32 PurrFlow Resolusi Penuh"
+                  className="w-full h-auto object-contain rounded-xl shadow-md border border-slate-200 bg-white cursor-zoom-in"
+                  onClick={() => setIsModalOpen(true)}
+                  title="Klik untuk memperbesar layar penuh"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -467,6 +531,42 @@ export const ArtikelView: React.FC = () => {
                 <strong>Notifikasi Telegram / WhatsApp Bot:</strong> Mengirimkan peringatan instan saat air tangki menipis.
               </div>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Lightbox Modal Fullscreen Flowchart */}
+      {isModalOpen && (
+        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex flex-col items-center p-3 sm:p-6 overflow-hidden">
+          <div className="w-full max-w-6xl flex items-center justify-between text-white py-2 px-3 mb-2">
+            <span className="font-extrabold text-sm sm:text-base flex items-center gap-2">
+              <GitBranch className="w-4 h-4 text-sky-400" />
+              Flowchart ESP32 PurrFlow (Tampilan Layar Penuh)
+            </span>
+            <div className="flex items-center gap-2.5">
+              <a
+                href="/Flowchart_ESP32_PurrFlow.png"
+                download="Flowchart_ESP32_PurrFlow.png"
+                className="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs flex items-center gap-1.5 transition"
+              >
+                <Download className="w-3.5 h-3.5" /> Unduh PNG
+              </a>
+              <button
+                onClick={() => setIsModalOpen(false)}
+                className="p-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-white transition cursor-pointer"
+                title="Tutup (Esc)"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+
+          <div className="flex-1 w-full max-w-5xl overflow-auto bg-slate-900/60 rounded-2xl p-4 sm:p-6 flex justify-center border border-white/10 shadow-2xl">
+            <img
+              src="/Flowchart_ESP32_PurrFlow.png"
+              alt="Flowchart ESP32 PurrFlow Layar Penuh"
+              className="w-full max-w-4xl h-auto object-contain rounded-xl shadow-2xl bg-white"
+            />
           </div>
         </div>
       )}
