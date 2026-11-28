@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Next.js Build Output
+.next/
+*/.next/
+out/
+*/out/
+
+# Local SQLite Database runtime files
+*.db
+*.db-wal
+*.db-shm
+data/*.db
+data/*.db-wal
+data/*.db-shm
+web_SmartPetWaterDispenser/data/*.db*
+
+# Environment files
+.env
+.env*.local
+*.env.local
+
+# Personal / Course general files
+cheatsheat.docx
+cheatsheat.pdf
+CS_IoT.pdf
+
+# Operating System & IDE
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

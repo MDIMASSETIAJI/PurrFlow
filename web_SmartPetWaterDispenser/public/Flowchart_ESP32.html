@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flowchart ESP32 - PurrFlow Smart Pet Water Dispenser</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .header-card {
+      width: 100%;
+      max-width: 1100px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 24px 32px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .header-title h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .header-title p {
+      font-size: 13px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    button {
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: #0284c7;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+    }
+    .btn-primary:hover {
+      background: #0369a1;
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #334155;
+      border-color: #cbd5e1;
+    }
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+    .btn-outline {
+      background: #ffffff;
+      color: #0284c7;
+      border-color: #bae6fd;
+    }
+    .btn-outline:hover {
+      background: #f0f9ff;
+    }
+    .chart-container {
+      width: 100%;
+      max-width: 1100px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 36px 24px;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: auto;
+    }
+    .mermaid {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+    .info-footer {
+      width: 100%;
+      max-width: 1100px;
+      margin-top: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .header-card, .btn-group {
+        display: none;
+      }
+      .chart-container {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Action Bar -->
+  <div class="header-card">
+    <div class="header-title">
+      <h1>🐾 PurrFlow — Diagram Alir (Flowchart) ESP32</h1>
+      <p>Logika Pembacaan Sensor, Dual Pompa, Alarm Buzzer/LED, & Komunikasi MQTT HiveMQ</p>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn-primary" onclick="downloadPNG()">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        Download Gambar (PNG)
+      </button>
+
+      <button class="btn-outline" onclick="downloadSVG()">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16l4.586-4.586a2 2 0 0 1 2.828 0L16 16m-2-2l1.586-1.586a2 2 0 0 1 2.828 0L20 14m-6-6h.01M6 20h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z"/></svg>
+        Download Vektor (SVG)
+      </button>
+
+      <button class="btn-secondary" onclick="window.print()">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></svg>
+        Cetak / PDF
+      </button>
+    </div>
+  </div>
+
+  <!-- Chart Canvas -->
+  <div class="chart-container" id="captureContainer">
+    <div class="mermaid" id="mermaidChart">
+flowchart TD
+    Start(["Mulai / Power ON ESP32"]) --> Setup["Inisialisasi Serial 115200 baud<br/>Konfigurasi ADC 12-bit (0 - 4095)"]
+    
+    Setup --> PinInit["Konfigurasi Pin GPIO:<br/>• Relay Pompa 1 Refill (GPIO 27) = OFF<br/>• Relay Pompa 2 Air Mancur (GPIO 26) = ON<br/>• Sensor Ultrasonik SRF05 (GPIO 21 & 18)<br/>• Sensor Water Level Merah (GPIO 34)<br/>• LED Hijau (GPIO 22), LED Merah (GPIO 23)<br/>• Buzzer Alarm (GPIO 25)"]
+
+    PinInit --> SelfTest["Self-Test Indikator (500 ms):<br/>Kedipkan LED Hijau & Merah"]
+
+    SelfTest --> WifiConn{"Cek Koneksi WiFi"}
+    WifiConn -- "Belum Terhubung" --> ConnectWifi["Hubungkan ke SSID & Password"] --> WifiConn
+    WifiConn -- "Terhubung" --> MqttInit["Inisialisasi MQTT Broker HiveMQ:<br/>• Host: broker.hivemq.com (Port 1883)<br/>• Buffer Size: 512 Byte<br/>• Client ID: PurrFlow_ESP32_MAC"]
+
+    MqttInit --> LoopStart["Masuk ke Loop Utama (loop)"]
+
+    %% Jaringan
+    LoopStart --> CheckWifi{"WiFi Terputus?"}
+    CheckWifi -- "Ya" --> ReconnectWifi["Sambungkan Ulang WiFi"] --> LoopStart
+    CheckWifi -- "Tidak" --> CheckMqtt{"MQTT Terputus?"}
+    
+    CheckMqtt -- "Ya" --> ReconnectMqtt["Hubungkan Ulang Broker &<br/>Subscribe Topik Kontrol:<br/>• purrflow/petwater/control/pump1<br/>• purrflow/petwater/control/pump2<br/>• purrflow/petwater/control/buzzer"] --> LoopStart
+    CheckMqtt -- "Tidak" --> MqttLoop["Proses client.loop()<br/>(Mendengarkan Perintah Web)"]
+
+    %% Handler Callback MQTT
+    MqttLoop --> HasMqttMsg{"Ada Perintah MQTT Masuk?"}
+    HasMqttMsg -- "Ya" --> ExecCmd["Eksekusi Perintah Web:<br/>• pump1: ON / OFF (Manual Override)<br/>• pump2: ON / OFF (Air Mancur)<br/>• buzzer: BEEP (Uji Coba 250ms)"] --> SendInstantTelem["Kirim Telemetri Instan ke Web"] --> TimerCheck
+    HasMqttMsg -- "Tidak" --> TimerCheck{"Waktu Telemetri?<br/>(millis - lastTime > 1500 ms)"}
+
+    %% Siklus Pembacaan Sensor
+    TimerCheck -- "Belum" --> LoopStart
+    TimerCheck -- "Ya (Tiap 1,5 Detik)" --> ReadSensors["1. Baca Sensor Fisik:<br/>• SRF05: Jarak cm -> volumeJerigen (0 - 100%)<br/>• Water Level Merah: ADC -> persenMangkuk & ml"]
+
+    %% Logika LED & Buzzer Tangki Besar
+    ReadSensors --> CheckTank{"Air Tangki Besar<br/>volumeJerigen <= 20%?"}
+    CheckTank -- "Ya (Kritis)" --> AlarmOn["Kondisi Kritis (<= 20%):<br/>• LED Merah: MENYALA (HIGH)<br/>• LED Hijau: MATI (LOW)<br/>• Buzzer: BUNYI (HIGH)"]
+    CheckTank -- "Tidak (Aman)" --> AlarmOff["Kondisi Aman (> 20%):<br/>• LED Hijau: MENYALA (HIGH)<br/>• LED Merah: MATI (LOW)<br/>• Buzzer: MATI (LOW)"]
+
+    AlarmOn --> CheckOverride{"Sedang Manual Override<br/>Pompa 1 dari Web?"}
+    AlarmOff --> CheckOverride
+
+    %% Logika Otomasi Pompa Refill
+    CheckOverride -- "Ya" --> KeepManual["Pertahankan Status Manual Pompa 1"] --> BuildJson
+    CheckOverride -- "Tidak (Otomatis)" --> CheckBowlLow{"Mangkuk Rendah?<br/>(persenMangkuk <= 30% / ADC < 1200)<br/>DAN volumeJerigen > 5%"}
+
+    CheckBowlLow -- "Ya" --> Pump1On["Nyalakan Pompa 1 Refill<br/>(digitalWrite PIN_PUMP1, LOW)"] --> BuildJson
+    CheckBowlLow -- "Tidak" --> CheckBowlFull{"Mangkuk Penuh / Tangki Kosong?<br/>(persenMangkuk >= 85% / ADC >= 2000)<br/>ATAU volumeJerigen <= 5%"}
+
+    CheckBowlFull -- "Ya" --> Pump1Off["Matikan Pompa 1 Refill<br/>(digitalWrite PIN_PUMP1, HIGH)"] --> BuildJson
+    CheckBowlFull -- "Tidak" --> KeepPump1["Pertahankan Status Pompa 1 Terakhir"] --> BuildJson
+
+    %% Pengiriman Telemetri
+    BuildJson["Kemas Data JSON Telemetri:<br/>• volume_jerigen & volume_ml (Tangki 9,3L)<br/>• mangkuk_ml (0 - 300 ml) & persen_mangkuk<br/>• status_mangkuk (Teks ADC)<br/>• pompa1 (Refill) & pompa2 (Air Mancur)"]
+    
+    BuildJson --> PublishMqtt["Publish MQTT ke Topik:<br/>purrflow/petwater/telemetry"]
+    PublishMqtt --> PrintSerial["Cetak Diagnostik ke Serial Monitor"]
+    PrintSerial --> LoopStart
+    </div>
+  </div>
+
+  <div class="info-footer">
+    PurrFlow Smart Pet Water Dispenser &bull; Semester 5 Praktikum IoT &bull; Dibuat Otomatis
+  </div>
+
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'neutral',
+      themeVariables: {
+        fontFamily: 'Plus Jakarta Sans',
+        primaryColor: '#e0f2fe',
+        primaryTextColor: '#0369a1',
+        primaryBorderColor: '#7dd3fc',
+        lineColor: '#64748b',
+        secondaryColor: '#f1f5f9',
+        tertiaryColor: '#ffffff'
+      },
+      flowchart: {
+        curve: 'basis',
+        htmlLabels: true
+      }
+    });
+
+    function downloadSVG() {
+      const svg = document.querySelector("#mermaidChart svg");
+      if (!svg) {
+        alert("Diagram sedang dimuat, silakan coba sesaat lagi.");
+        return;
+      }
+      const svgData = new XMLSerializer().serializeToString(svg);
+      const blob = new Blob([svgData], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "Flowchart_ESP32_PurrFlow.svg";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function downloadPNG() {
+      const svg = document.querySelector("#mermaidChart svg");
+      if (!svg) {
+        alert("Diagram sedang dimuat, silakan coba sesaat lagi.");
+        return;
+      }
+      const svgData = new XMLSerializer().serializeToString(svg);
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      const img = new Image();
+
+      // Skala 2x agar resolusi sangat tajam (High Definition)
+      const scale = 2;
+      const bbox = svg.getBoundingClientRect();
+      canvas.width = (bbox.width + 40) * scale;
+      canvas.height = (bbox.height + 40) * scale;
+
+      const svgBlob = new Blob([svgData], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(svgBlob);
+
+      img.onload = function() {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 20 * scale, 20 * scale, bbox.width * scale, bbox.height * scale);
+        URL.revokeObjectURL(url);
+
+        const pngUrl = canvas.toDataURL("image/png");
+        const link = document.createElement("a");
+        link.href = pngUrl;
+        link.download = "Flowchart_ESP32_PurrFlow.png";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      };
+      img.src = url;
+    }
+  </script>
+</body>
+</html>

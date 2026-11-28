@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" version="21.0.0">
+  <diagram id="esp32_flowchart_purrflow" name="Flowchart ESP32 PurrFlow">
+    <mxGraphModel dx="1400" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="2600">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- 1. Start -->
+        <mxCell id="101" value="Mulai / Power ON ESP32" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontStyle=1;fontSize=13;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="360" y="30" width="280" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- 2. Init Serial & ADC -->
+        <mxCell id="102" value="Inisialisasi Serial (115200 baud) &amp;amp; ADC 12-bit (0 - 4095)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontSize=12;fontColor=#0369a1;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="320" y="110" width="360" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- 3. GPIO Config -->
+        <mxCell id="103" value="Konfigurasi Pin GPIO:&lt;br&gt;• Relay Pompa 1 Refill (GPIO 27) = OFF (HIGH)&lt;br&gt;• Relay Pompa 2 Air Mancur (GPIO 26) = ON (LOW)&lt;br&gt;• Sensor SRF05 (Trig 21, Echo 18)&lt;br&gt;• Sensor Water Level Merah (ADC 34)&lt;br&gt;• LED Hijau (22), LED Merah (23), Buzzer (25)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#64748b;fontSize=11;fontColor=#1e293b;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="300" y="190" width="400" height="95" as="geometry" />
+        </mxCell>
+
+        <!-- 4. Self Test -->
+        <mxCell id="104" value="Self-Test Indikator (500 ms): Kedipkan LED Hijau &amp;amp; Merah" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;fontSize=11;fontColor=#78350f;" vertex="1" parent="1">
+          <mxGeometry x="320" y="315" width="360" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- 5. Wifi Check -->
+        <mxCell id="105" value="Koneksi ke Jaringan WiFi?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#ca8a04;fontStyle=1;fontSize=12;fontColor=#713f12;" vertex="1" parent="1">
+          <mxGeometry x="390" y="385" width="220" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="106" value="Tunggu 500ms &amp;amp; Coba Ulang Sambung" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#ef4444;fontSize=11;fontColor=#7f1d1d;" vertex="1" parent="1">
+          <mxGeometry x="120" y="397.5" width="210" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- 6. MQTT Init -->
+        <mxCell id="107" value="Inisialisasi Broker HiveMQ (Port 1883)&lt;br&gt;&amp;amp; Subscribe Topik Kontrol:&lt;br&gt;• purrflow/petwater/control/pump1&lt;br&gt;• purrflow/petwater/control/pump2&lt;br&gt;• purrflow/petwater/control/buzzer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontSize=11;fontColor=#0369a1;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="340" y="485" width="320" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- 7. Loop Start -->
+        <mxCell id="108" value="Masuk Loop Utama (void loop)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#7c3aed;fontStyle=1;fontSize=12;fontColor=#4c1d95;" vertex="1" parent="1">
+          <mxGeometry x="380" y="595" width="240" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- 8. Check Disconnected -->
+        <mxCell id="109" value="WiFi / MQTT Terputus?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#ca8a04;fontStyle=1;fontSize=12;fontColor=#713f12;" vertex="1" parent="1">
+          <mxGeometry x="400" y="675" width="200" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="110" value="Hubungkan Ulang (Auto Reconnect)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#ef4444;fontSize=11;fontColor=#7f1d1d;" vertex="1" parent="1">
+          <mxGeometry x="140" y="687.5" width="200" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- 9. MQTT Loop -->
+        <mxCell id="111" value="client.loop() — Dengarkan Pesan MQTT Masuk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontSize=12;fontColor=#0369a1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="775" width="300" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- 10. Check MQTT Command -->
+        <mxCell id="112" value="Ada Perintah Masuk dari Web?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#ca8a04;fontStyle=1;fontSize=12;fontColor=#713f12;" vertex="1" parent="1">
+          <mxGeometry x="385" y="850" width="230" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="113" value="Eksekusi Perintah Web Langsung:&lt;br&gt;• Pompa 1: ON / OFF (Manual Override)&lt;br&gt;• Pompa 2: ON / OFF (Air Mancur)&lt;br&gt;• Buzzer: BEEP (Uji Coba 250ms)&lt;br&gt;Kirim Telemetri Instan ke Web" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#7c3aed;fontSize=11;fontColor=#4c1d95;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="690" y="845" width="260" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- 11. Timer 1.5s -->
+        <mxCell id="114" value="Interval 1,5 Detik Terpenuhi?&lt;br&gt;(millis - lastMsg &gt; 1500 ms)" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#ca8a04;fontStyle=1;fontSize=12;fontColor=#713f12;" vertex="1" parent="1">
+          <mxGeometry x="385" y="955" width="230" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- 12. Read Sensors -->
+        <mxCell id="115" value="Baca Sensor Fisik:&lt;br&gt;1. Sensor Ultrasonik SRF05: Jarak cm &amp;rarr; volumeJerigen (0-100%) &amp;amp; volume_ml (9,3L)&lt;br&gt;2. Water Level Merah: Nilai ADC &amp;rarr; persenMangkuk (0-100%) &amp;amp; mangkuk_ml (300 ml)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontSize=11;fontColor=#0369a1;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="270" y="1065" width="460" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- 13. Check Tank 20% -->
+        <mxCell id="116" value="Air Tangki Cadangan&lt;br&gt;volumeJerigen &amp;lt;= 20%?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#ca8a04;fontStyle=1;fontSize=12;fontColor=#713f12;" vertex="1" parent="1">
+          <mxGeometry x="380" y="1160" width="240" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- Critical Alarm -->
+        <mxCell id="117" value="Kondisi Kritis (&amp;lt;= 20%):&lt;br&gt;• LED Merah: MENYALA (HIGH)&lt;br&gt;• LED Hijau: MATI (LOW)&lt;br&gt;• Buzzer Alarm: BUNYI (HIGH)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#ef4444;fontSize=11;fontColor=#7f1d1d;fontStyle=1;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="130" y="1265" width="230" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- Normal Alarm -->
+        <mxCell id="118" value="Kondisi Aman (&amp;gt; 20%):&lt;br&gt;• LED Hijau: MENYALA (HIGH)&lt;br&gt;• LED Merah: MATI (LOW)&lt;br&gt;• Buzzer Alarm: MATI (LOW)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontSize=11;fontColor=#14532d;fontStyle=1;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="640" y="1265" width="230" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- 14. Check Manual Override -->
+        <mxCell id="119" value="Status Manual Override&lt;br&gt;Pompa 1 dari Web Aktif?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#ca8a04;fontStyle=1;fontSize=12;fontColor=#713f12;" vertex="1" parent="1">
+          <mxGeometry x="380" y="1360" width="240" height="75" as="geometry" />
+        </mxCell>
+
+        <mxCell id="120" value="Lewati Otomasi Refill&lt;br&gt;(Pertahankan Status Saklar Web)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#7c3aed;fontSize=11;fontColor=#4c1d95;" vertex="1" parent="1">
+          <mxGeometry x="690" y="1372.5" width="220" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- 15. Check Bowl Low -->
+        <mxCell id="121" value="Mangkuk Rendah?&lt;br&gt;(persenMangkuk &amp;lt;= 30% / ADC &amp;lt; 1200)&lt;br&gt;DAN volumeJerigen &amp;gt; 5%" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#ca8a04;fontStyle=1;fontSize=12;fontColor=#713f12;" vertex="1" parent="1">
+          <mxGeometry x="360" y="1465" width="280" height="85" as="geometry" />
+        </mxCell>
+
+        <mxCell id="122" value="Nyalakan Pompa 1 Refill&lt;br&gt;(digitalWrite PIN_PUMP1, LOW)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontSize=11;fontColor=#14532d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="120" y="1575" width="240" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- 16. Check Bowl Full -->
+        <mxCell id="123" value="Mangkuk Penuh / Tangki Kosong?&lt;br&gt;(persenMangkuk &amp;gt;= 85% / ADC &amp;gt;= 2000)&lt;br&gt;ATAU volumeJerigen &amp;lt;= 5%" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#ca8a04;fontStyle=1;fontSize=12;fontColor=#713f12;" vertex="1" parent="1">
+          <mxGeometry x="360" y="1575" width="280" height="85" as="geometry" />
+        </mxCell>
+
+        <mxCell id="124" value="Matikan Pompa 1 Refill&lt;br&gt;(digitalWrite PIN_PUMP1, HIGH)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#ef4444;fontSize=11;fontColor=#7f1d1d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="680" y="1592.5" width="240" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- 17. Telemetry Package -->
+        <mxCell id="125" value="Kemas Data JSON Telemetri:&lt;br&gt;{ &quot;volume_jerigen&quot;: ..., &quot;volume_ml&quot;: ..., &quot;mangkuk_ml&quot;: ...,&lt;br&gt;  &quot;persen_mangkuk&quot;: ..., &quot;status_mangkuk&quot;: ...,&lt;br&gt;  &quot;pompa1&quot;: 0/1, &quot;pompa2&quot;: 0/1 }" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontSize=11;fontColor=#0369a1;align=left;spacingLeft=12;fontFamily=Courier New;" vertex="1" parent="1">
+          <mxGeometry x="300" y="1700" width="400" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- 18. Publish MQTT -->
+        <mxCell id="126" value="Publish MQTT ke Broker:&lt;br&gt;Topik: purrflow/petwater/telemetry" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontSize=12;fontColor=#14532d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="1805" width="320" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- 19. Serial Print -->
+        <mxCell id="127" value="Cetak Diagnostik Status ke Serial Monitor" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#64748b;fontSize=11;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="350" y="1885" width="300" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- CONNECTIONS / EDGES -->
+        <mxCell id="201" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#475569;strokeWidth=2;" edge="1" parent="1" source="101" target="102"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="202" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#475569;strokeWidth=2;" edge="1" parent="1" source="102" target="103"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="203" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#475569;strokeWidth=2;" edge="1" parent="1" source="103" target="104"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="204" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#475569;strokeWidth=2;" edge="1" parent="1" source="104" target="105"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="205" value="Belum" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#ef4444;strokeWidth=2;fontColor=#b91c1c;" edge="1" parent="1" source="105" target="106"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="206" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#475569;strokeWidth=2;" edge="1" parent="1" source="106" target="105"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="80" y="420" /><mxPoint x="80" y="360" /><mxPoint x="500" y="360" /></Array></mxGeometry></mxCell>
+        <mxCell id="207" value="Ya" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#16a34a;strokeWidth=2;fontColor=#15803d;" edge="1" parent="1" source="105" target="107"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="208" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#475569;strokeWidth=2;" edge="1" parent="1" source="107" target="108"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="209" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#475569;strokeWidth=2;" edge="1" parent="1" source="108" target="109"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="210" value="Ya" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#ef4444;strokeWidth=2;fontColor=#b91c1c;" edge="1" parent="1" source="109" target="110"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="211" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#475569;strokeWidth=2;" edge="1" parent="1" source="110" target="108"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="100" y="710" /><mxPoint x="100" y="620" /></Array></mxGeometry></mxCell>
+        <mxCell id="212" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#16a34a;strokeWidth=2;fontColor=#15803d;" edge="1" parent="1" source="109" target="111"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="213" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#475569;strokeWidth=2;" edge="1" parent="1" source="111" target="112"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="214" value="Ya" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#7c3aed;strokeWidth=2;fontColor=#6d28d9;" edge="1" parent="1" source="112" target="113"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="215" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#7c3aed;strokeWidth=2;" edge="1" parent="1" source="113" target="114"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="820" y="992.5" /></Array></mxGeometry></mxCell>
+        <mxCell id="216" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#475569;strokeWidth=2;" edge="1" parent="1" source="112" target="114"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="217" value="Belum" style="edgeStyle=orthogonalEdgeStyle;curved=1;strokeColor=#94a3b8;strokeWidth=1.5;" edge="1" parent="1" source="114" target="108"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="990" y="992.5" /><mxPoint x="990" y="620" /></Array></mxGeometry></mxCell>
+        <mxCell id="218" value="Ya (1.5 detik)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#16a34a;strokeWidth=2;fontColor=#15803d;" edge="1" parent="1" source="114" target="115"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="219" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#475569;strokeWidth=2;" edge="1" parent="1" source="115" target="116"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="220" value="Ya (&amp;lt;= 20%)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#ef4444;strokeWidth=2;fontColor=#b91c1c;" edge="1" parent="1" source="116" target="117"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="221" value="Tidak (&amp;gt; 20%)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#16a34a;strokeWidth=2;fontColor=#15803d;" edge="1" parent="1" source="116" target="118"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="222" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#475569;strokeWidth=2;" edge="1" parent="1" source="117" target="119"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="245" y="1397.5" /></Array></mxGeometry></mxCell>
+        <mxCell id="223" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#475569;strokeWidth=2;" edge="1" parent="1" source="118" target="119"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="755" y="1397.5" /></Array></mxGeometry></mxCell>
+        <mxCell id="224" value="Ya (Override)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#7c3aed;strokeWidth=2;fontColor=#6d28d9;" edge="1" parent="1" source="119" target="120"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="225" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#7c3aed;strokeWidth=2;" edge="1" parent="1" source="120" target="125"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="800" y="1737.5" /></Array></mxGeometry></mxCell>
+        <mxCell id="226" value="Tidak (Auto)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#16a34a;strokeWidth=2;fontColor=#15803d;" edge="1" parent="1" source="119" target="121"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="227" value="Ya" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#16a34a;strokeWidth=2;fontColor=#15803d;" edge="1" parent="1" source="121" target="122"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="228" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#475569;strokeWidth=2;" edge="1" parent="1" source="121" target="123"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="229" value="Ya" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#ef4444;strokeWidth=2;fontColor=#b91c1c;" edge="1" parent="1" source="123" target="124"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="230" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#16a34a;strokeWidth=2;" edge="1" parent="1" source="122" target="125"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="240" y="1737.5" /></Array></mxGeometry></mxCell>
+        <mxCell id="231" value="Tidak (Tetap)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#475569;strokeWidth=2;" edge="1" parent="1" source="123" target="125"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="232" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#ef4444;strokeWidth=2;" edge="1" parent="1" source="124" target="125"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="800" y="1737.5" /></Array></mxGeometry></mxCell>
+        <mxCell id="233" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#475569;strokeWidth=2;" edge="1" parent="1" source="125" target="126"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="234" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#475569;strokeWidth=2;" edge="1" parent="1" source="126" target="127"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="235" value="Kembali ke Loop" style="edgeStyle=orthogonalEdgeStyle;curved=1;strokeColor=#7c3aed;strokeWidth=2;fontColor=#6d28d9;" edge="1" parent="1" source="127" target="108"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="500" y="1960" /><mxPoint x="50" y="1960" /><mxPoint x="50" y="620" /></Array></mxGeometry></mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
