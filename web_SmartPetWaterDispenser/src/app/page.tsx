@@ -6,6 +6,7 @@ import { PurrFlowHeader } from "@/components/PurrFlowHeader";
 import { DashboardView } from "@/components/DashboardView";
 import { RiwayatView } from "@/components/RiwayatView";
 import { SistemAlatView } from "@/components/SistemAlatView";
+import { ArtikelView } from "@/components/ArtikelView";
 import { useMqtt } from "@/hooks/useMqtt";
 import { getWaterLogs, getDailyConsumption, subscribeToWaterLogs, getLastTelemetryFromDb } from "@/lib/supabase";
 import { WaterLog, DailyWaterStat } from "@/types/iot";
@@ -74,6 +75,7 @@ export default function PurrFlowApp() {
     dashboard: "Dashboard",
     riwayat: "Riwayat & Analitik",
     sistem: "Sistem & Alat",
+    artikel: "Artikel & Dokumentasi",
   };
 
   return (
@@ -161,6 +163,9 @@ export default function PurrFlowApp() {
             onNavigateDashboard={() => setActiveTab("dashboard")}
           />
         )}
+
+        {/* Tab 4: Artikel & Dokumentasi Proyek */}
+        {activeTab === "artikel" && <ArtikelView />}
       </main>
 
     </div>
