@@ -115,7 +115,7 @@ export default function PurrFlowApp() {
       </div>
 
       {/* Main Content Area */}
-      <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full">
+      <main className="flex-1 py-4 px-3 sm:px-6 max-w-6xl w-full">
         {/* Tab 1: Dashboard View (Terpadu dengan Analitik & Riwayat) */}
         {activeTab === "dashboard" && (
           <DashboardView
