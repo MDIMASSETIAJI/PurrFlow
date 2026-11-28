@@ -1,9 +1,9 @@
 "use client";
 
 import React from "react";
-import { PawPrint, LayoutDashboard, History, Wrench, BookOpen, Wifi } from "lucide-react";
+import { PawPrint, LayoutDashboard, History, BookOpen, Wifi } from "lucide-react";
 
-export type ActiveTab = "dashboard" | "riwayat" | "sistem" | "artikel";
+export type ActiveTab = "dashboard" | "riwayat" | "artikel";
 
 interface SidebarProps {
   activeTab: ActiveTab;
@@ -26,11 +26,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
       id: "riwayat" as ActiveTab,
       label: "Riwayat",
       icon: History,
-    },
-    {
-      id: "sistem" as ActiveTab,
-      label: "Sistem & Alat",
-      icon: Wrench,
     },
     {
       id: "artikel" as ActiveTab,
