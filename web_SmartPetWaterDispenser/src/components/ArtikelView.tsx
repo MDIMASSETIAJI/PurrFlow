@@ -20,7 +20,7 @@ export const ArtikelView: React.FC = () => {
       {/* 1. Header Artikel */}
       <header className="pb-6 border-b border-slate-200">
         <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight leading-tight">
-          PurrFlow: Rekayasa Sistem Smart Pet Water Dispenser Berbasis ESP32, MQTT HiveMQ, Next.js, dan SQLite Lokal
+          Smart Pet Water Dispenser
         </h1>
       </header>
 
