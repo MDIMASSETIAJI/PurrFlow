@@ -80,7 +80,7 @@ export default function PurrFlowApp() {
     <div className="min-h-screen bg-slate-50 flex flex-col md:flex-row text-slate-800 antialiased font-sans">
       
       {/* Mobile Top App Bar */}
-      <div className="md:hidden bg-sky-500 text-white border-b border-sky-600 px-4 py-3 flex items-center justify-between sticky top-0 z-40 shadow-xs">
+      <div className="md:hidden m-3 bg-sky-500 text-white rounded-2xl px-4 py-3 flex items-center justify-between sticky top-3 z-40 shadow-md shadow-sky-500/20 border border-sky-400/30">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-lg bg-white text-sky-500 flex items-center justify-center">
             <PawPrint className="w-4 h-4 fill-current" />
@@ -98,8 +98,8 @@ export default function PurrFlowApp() {
 
       {/* Mobile Sidebar Overlay */}
       {isMobileMenuOpen && (
-        <div className="md:hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex">
-          <div className="w-64 bg-sky-500 h-full shadow-2xl">
+        <div className="md:hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex p-3">
+          <div className="w-64 max-w-[85vw] h-[calc(100vh-1.5rem)]">
             <Sidebar
               activeTab={activeTab}
               onTabChange={(tab) => {
@@ -113,8 +113,8 @@ export default function PurrFlowApp() {
         </div>
       )}
 
-      {/* Desktop Sidebar (Sesuai Referensi PurrFlow) */}
-      <div className="hidden md:block">
+      {/* Desktop Sidebar (Floating Pill) */}
+      <div className="hidden md:block py-4 pl-4 shrink-0 sticky top-0 h-screen">
         <Sidebar
           activeTab={activeTab}
           onTabChange={setActiveTab}

@@ -35,7 +35,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   ];
 
   return (
-    <aside className="w-60 bg-sky-500 border-r border-sky-600/30 flex flex-col justify-between shrink-0 h-screen sticky top-0 p-5 select-none z-30 shadow-md text-white">
+    <aside className="w-60 lg:w-64 bg-sky-500 rounded-[32px] flex flex-col justify-between shrink-0 h-full p-5 select-none shadow-xl shadow-sky-500/25 border border-sky-400/40 text-white">
       <div>
         {/* Logo PurrFlow: Paw Icon + Droplet */}
         <div className="flex items-center gap-3 mb-8 px-1">
