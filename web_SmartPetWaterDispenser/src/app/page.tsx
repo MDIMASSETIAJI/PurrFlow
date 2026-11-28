@@ -4,7 +4,6 @@ import React, { useEffect, useState, useCallback } from "react";
 import { Sidebar, ActiveTab } from "@/components/Sidebar";
 import { PurrFlowHeader } from "@/components/PurrFlowHeader";
 import { DashboardView } from "@/components/DashboardView";
-import { RiwayatView } from "@/components/RiwayatView";
 import { ArtikelView } from "@/components/ArtikelView";
 import { useMqtt } from "@/hooks/useMqtt";
 import { getWaterLogs, getDailyConsumption, subscribeToWaterLogs, getLastTelemetryFromDb } from "@/lib/supabase";
@@ -72,7 +71,6 @@ export default function PurrFlowApp() {
 
   const titles: Record<ActiveTab, string> = {
     dashboard: "Dashboard",
-    riwayat: "Riwayat & Analitik",
     artikel: "Artikel & Dokumentasi",
   };
 
@@ -126,7 +124,7 @@ export default function PurrFlowApp() {
       <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full">
         <PurrFlowHeader title={titles[activeTab]} />
 
-        {/* Tab 1: Dashboard View */}
+        {/* Tab 1: Dashboard View (Terpadu dengan Analitik & Riwayat) */}
         {activeTab === "dashboard" && (
           <DashboardView
             telemetry={telemetry}
@@ -136,12 +134,6 @@ export default function PurrFlowApp() {
             topicPump1={topics.pump1Control}
             topicPump2={topics.pump2Control}
             mqttConnected={mqttStatus === "CONNECTED"}
-          />
-        )}
-
-        {/* Tab 2: Riwayat & Analitik View */}
-        {activeTab === "riwayat" && (
-          <RiwayatView
             dailyStats={dailyStats}
             logs={logs}
             onRefresh={loadDatabaseData}
@@ -149,7 +141,7 @@ export default function PurrFlowApp() {
           />
         )}
 
-        {/* Tab 3: Artikel & Dokumentasi Proyek */}
+        {/* Tab 2: Artikel & Dokumentasi Proyek */}
         {activeTab === "artikel" && <ArtikelView />}
       </main>
 
