@@ -34,9 +34,9 @@
 
 Diagram alir lengkap logika kerja mikrokontroler ESP32:
 
-![Flowchart ESP32 PurrFlow](Flowchart_ESP32_PurrFlow.png)
+![Flowchart ESP32 PurrFlow](Flowchart_ESP32_PurrFlow.svg)
 
-*(Tersedia juga format vektor [Flowchart_ESP32_PurrFlow.svg](Flowchart_ESP32_PurrFlow.svg), file viewer interaktif [Flowchart_ESP32.html](Flowchart_ESP32.html), dan file diagram mentah [Flowchart_ESP32.drawio](Flowchart_ESP32.drawio)).*
+*(Tersedia juga format file viewer interaktif [Flowchart_ESP32.html](Flowchart_ESP32.html)).*
 
 ---
 
@@ -93,10 +93,8 @@ PurrFlow/
 │   ├── wokwi_simulation/           # Proyek simulasi sirkuit virtual Wokwi
 │   ├── scripts/                    # Mock simulator Node.js (simulate_esp32.js)
 │   └── public/                     # Aset statis dan salinan diagram flowchart
-├── Flowchart_ESP32_PurrFlow.png    # Gambar High-Res Flowchart ESP32
 ├── Flowchart_ESP32_PurrFlow.svg    # Format Vektor Scalable Flowchart
 ├── Flowchart_ESP32.html            # Web viewer interaktif untuk download/cetak PDF
-├── Flowchart_ESP32.drawio          # File skema diagram draw.io
 ├── DOKUMENTASI_PENGEMBANGAN_PROYEK.md # Laporan lengkap proses rekayasa proyek
 └── README.md                       # Dokumentasi utama repositori
 ```
