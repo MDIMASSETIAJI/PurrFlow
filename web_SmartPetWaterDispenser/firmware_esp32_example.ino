@@ -254,43 +254,32 @@ int readJerigenPercentage() {
 // ==========================================
 const int BOWL_CAPACITY_ML = 300; // Kapasitas mangkuk penuh = 300 ml
 
-// PARAMETER KALIBRASI HARDWARE SENSOR WATER LEVEL:
-// - Saat mangkuk PENUH: ADC = 170 (100% / 300 ml)
-// - Saat mangkuk KERING: ADC <= 20 (0% / 0 ml)
-const int ADC_BOWL_DRY  = 20;  // Batas toleransi kondisi kering (ADC <= 20 dianggap 0%)
-const int ADC_BOWL_FULL = 170; // Batas saat mangkuk terisi air penuh (100% / 300 ml)
-
 int readBowlRawADC() {
-  // Pengambilan rata-rata 5x sampel agar pembacaan stabil dari riak air/noise
-  long sum = 0;
-  for (int i = 0; i < 5; i++) {
-    sum += analogRead(PIN_WATER_LEVEL_MERAH);
-    delay(2);
-  }
-  return (int)(sum / 5);
+  return analogRead(PIN_WATER_LEVEL_MERAH);
 }
 
 int readBowlPercentage() {
   int nilaiMentah = readBowlRawADC();
-  // Kondisi kering murni
-  if (nilaiMentah <= ADC_BOWL_DRY) return 0;
-  // Kalibrasi proporsional: ADC 20 s.d 170 dipetakan ke 0 s.d 100%
-  int pct = map(nilaiMentah, ADC_BOWL_DRY, ADC_BOWL_FULL, 0, 100);
+  // Kering murni: nilai ADC < 100
+  if (nilaiMentah < 100) return 0;
+  // Kalibrasi ADC ESP32 12-bit (100 s.d 2500)
+  int pct = map(nilaiMentah, 100, 2500, 0, 100);
   return constrain(pct, 0, 100);
 }
 
 int readBowlMl() {
-  int pct = readBowlPercentage();
-  return (pct * BOWL_CAPACITY_ML) / 100;
+  int nilaiMentah = readBowlRawADC();
+  if (nilaiMentah < 100) return 0; // Kering murni = 0 ml
+  int ml = map(nilaiMentah, 100, 2500, 0, BOWL_CAPACITY_ML);
+  return constrain(ml, 0, BOWL_CAPACITY_ML);
 }
 
 String readBowlStatus(int nilaiMentah) {
-  int pct = readBowlPercentage();
-  if (pct == 0) {
+  if (nilaiMentah < 100) {
     return "Kering (Tidak ada air)";
-  } else if (pct <= 30) {
+  } else if (nilaiMentah < 1200) {
     return "Air Rendah";
-  } else if (pct <= 80) {
+  } else if (nilaiMentah < 2000) {
     return "Air Sedang";
   } else {
     return "Air Penuh";
@@ -403,17 +392,17 @@ void loop() {
     // 3. Logika Otomatis Pompa 1 (Refill Mangkuk)
     // Jika tidak sedang di-override manual dari web, isi otomatis saat mangkuk rendah (<= 30% atau <= 90 ml)
     if (!pump1ManualOverride) {
-      if (persenMangkuk <= 30 && volumeJerigen > 5) {
+      if ((persenMangkuk <= 30 || adcMangkuk < 1200) && volumeJerigen > 5) {
         if (!pump1State) {
           pump1State = true;
           digitalWrite(PIN_PUMP1, RELAY_ON);
           Serial.println("ℹ️ Mangkuk rendah (<=30% / <=90 ml): Pompa 1 aktif otomatis mengisi air...");
         }
-      } else if (persenMangkuk >= 85 || volumeJerigen <= 5) {
+      } else if (persenMangkuk >= 85 || adcMangkuk >= 2000 || volumeJerigen <= 5) {
         if (pump1State) {
           pump1State = false;
           digitalWrite(PIN_PUMP1, RELAY_OFF);
-          Serial.println("ℹ️ Mangkuk sudah aman (>=85% / >=255 ml) / Jerigen kosong: Pompa 1 dinonaktifkan.");
+          Serial.println("ℹ️ Mangkuk sudah aman / Jerigen kosong: Pompa 1 dinonaktifkan.");
         }
       }
     }

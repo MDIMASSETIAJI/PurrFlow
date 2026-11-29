@@ -218,15 +218,16 @@ int readBowlPercentage() {
 }
 
 int readBowlMl() {
-  int pct = readBowlPercentage();
-  return (pct * BOWL_CAPACITY_ML) / 100;
+  int sensorVal = analogRead(PIN_POT_BOWL);
+  if (sensorVal < 100) return 0;
+  int ml = map(sensorVal, 100, 2500, 0, BOWL_CAPACITY_ML);
+  return constrain(ml, 0, BOWL_CAPACITY_ML);
 }
 
 String readBowlStatus(int sensorVal) {
-  int pct = readBowlPercentage();
-  if (pct == 0) return "Kering (Tidak ada air)";
-  if (pct <= 30) return "Air Rendah";
-  if (pct <= 80) return "Air Sedang";
+  if (sensorVal < 100) return "Kering (Tidak ada air)";
+  if (sensorVal < 1200) return "Air Rendah";
+  if (sensorVal < 2000) return "Air Sedang";
   return "Air Penuh";
 }
 

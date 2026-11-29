@@ -152,11 +152,11 @@ $$\text{volumeCadanganMl} = \text{round}\left(\frac{\text{persenTangki}}{100} \t
 ### 4.1 Fase 1: Perancangan Skematik & Kalibrasi Sensor
 Pada tahap awal, dilakukan pengujian karakteristik sensor secara mandiri di laboratorium:
 - **Sensor Ultrasonik SRF05**: Dipilih dibanding HC-SR04 standar karena memiliki akurasi jarak yang lebih stabil serta mendukung tegangan operasional yang fleksibel. Menggunakan pin `Trig` pada GPIO 21 dan `Echo` pada GPIO 18. Pin `OUT` dibiarkan terbuka (*floating*) untuk mengaktifkan mode dual-pin standar.
-- **Sensor Water Level Merah**: Menggunakan pembacaan resistif konduktif dengan ADC ESP32. Dilakukan kalibrasi nilai pembacaan lapangan:
-  - $\text{ADC} \le 20$: Mangkuk kering / kosong (0%).
-  - $20 < \text{ADC} \le 65$: Mangkuk rendah / kritis ($\le 30\%$, batas auto-refill).
-  - $65 < \text{ADC} < 145$: Level sedang normal ($30\% - 80\%$).
-  - $\text{ADC} \ge 145$ (hingga 170): Mangkuk terisi penuh ($85\% - 100\%$, setara 255–300 ml).
+- **Sensor Water Level Merah**: Menggunakan pembacaan resistif konduktif dengan ADC ESP32 (0–4095). Dilakukan kalibrasi nilai pembacaan:
+  - $\text{ADC} < 500$: Mangkuk kosong (0%).
+  - $500 \le \text{ADC} < 1200$: Mangkuk rendah / kritis ($\le 30\%$).
+  - $1200 \le \text{ADC} < 2000$: Level sedang.
+  - $\text{ADC} \ge 2000$: Mangkuk terisi penuh ($85\% - 100\%$, setara 250–300 ml).
 
 ---
 
