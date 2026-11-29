@@ -249,37 +249,61 @@ int readJerigenPercentage() {
 }
 
 // ==========================================
-// 8. PEMBACAAN SENSOR WATER LEVEL MERAH (Air Mangkuk - Mililiter & Persen)
+// 8. PEMBACAAN SENSOR WATER LEVEL (Air Mangkuk - Mililiter & Persen)
 // Kapasitas Mangkuk Kucing Standar = 300 ml
 // ==========================================
 const int BOWL_CAPACITY_ML = 300; // Kapasitas mangkuk penuh = 300 ml
 
+// PENGATURAN KALIBRASI HARDWARE SENSOR MANGKUK:
+// 1. SENSOR_BOWL_INVERTED:
+//    - false : Jika saat KERING nilai ADC rendah (< 300) dan saat PENUH nilai ADC tinggi (> 2000). (Default sebagian besar sensor)
+//    - true  : Jika saat KERING nilai ADC tinggi (> 3000 / 4095) dan saat PENUH nilai ADC rendah. (Active-LOW / Pull-Up)
+const bool SENSOR_BOWL_INVERTED = false;
+
+// 2. Ambang Batas ADC ESP32 (0 - 4095):
+//    - ADC_BOWL_DRY  : Toleransi nilai ADC saat mangkuk kosong (misal noise 0 - 350 dianggap 0%)
+//    - ADC_BOWL_FULL : Nilai ADC saat mangkuk terendam air penuh
+const int ADC_BOWL_DRY = 350;    // Di bawah 350 murni dianggap KERING (0%)
+const int ADC_BOWL_FULL = 2800;  // Nilai saat mangkuk terisi air 300 ml (100%)
+
+// Fungsi membaca nilai ADC dengan filter rata-rata (Oversampling 8x agar pembacaan stabil & bebas noise)
 int readBowlRawADC() {
-  return analogRead(PIN_WATER_LEVEL_MERAH);
+  long total = 0;
+  for (int i = 0; i < 8; i++) {
+    total += analogRead(PIN_WATER_LEVEL_MERAH);
+    delay(2);
+  }
+  return (int)(total / 8);
 }
 
 int readBowlPercentage() {
   int nilaiMentah = readBowlRawADC();
-  // Kering murni: nilai ADC < 100
-  if (nilaiMentah < 100) return 0;
-  // Kalibrasi ADC ESP32 12-bit (100 s.d 2500)
-  int pct = map(nilaiMentah, 100, 2500, 0, 100);
-  return constrain(pct, 0, 100);
+  
+  if (SENSOR_BOWL_INVERTED) {
+    // Mode Inverted (Kering = ADC Tinggi / 4095, Penuh = ADC Rendah)
+    if (nilaiMentah >= ADC_BOWL_FULL) return 0;
+    int pct = map(nilaiMentah, ADC_BOWL_FULL, ADC_BOWL_DRY, 0, 100);
+    return constrain(pct, 0, 100);
+  } else {
+    // Mode Normal (Kering = ADC Rendah <= 350, Penuh = ADC Tinggi >= 2800)
+    if (nilaiMentah <= ADC_BOWL_DRY) return 0; // Mangkuk kosong murni = 0%
+    int pct = map(nilaiMentah, ADC_BOWL_DRY, ADC_BOWL_FULL, 0, 100);
+    return constrain(pct, 0, 100);
+  }
 }
 
 int readBowlMl() {
-  int nilaiMentah = readBowlRawADC();
-  if (nilaiMentah < 100) return 0; // Kering murni = 0 ml
-  int ml = map(nilaiMentah, 100, 2500, 0, BOWL_CAPACITY_ML);
-  return constrain(ml, 0, BOWL_CAPACITY_ML);
+  int pct = readBowlPercentage();
+  return (pct * BOWL_CAPACITY_ML) / 100;
 }
 
 String readBowlStatus(int nilaiMentah) {
-  if (nilaiMentah < 100) {
+  int pct = readBowlPercentage();
+  if (pct == 0) {
     return "Kering (Tidak ada air)";
-  } else if (nilaiMentah < 1200) {
+  } else if (pct <= 30) {
     return "Air Rendah";
-  } else if (nilaiMentah < 2000) {
+  } else if (pct <= 80) {
     return "Air Sedang";
   } else {
     return "Air Penuh";
@@ -293,8 +317,9 @@ void setup() {
   Serial.begin(115200);
   delay(100);
 
-  // Konfigurasi resolusi ADC ESP32 12-bit (0 - 4095)
+  // Konfigurasi resolusi ADC ESP32 12-bit (0 - 4095) & Attenuasi penuh (0 - 3.3V)
   analogReadResolution(12);
+  analogSetPinAttenuation(PIN_WATER_LEVEL_MERAH, ADC_11db);
 
   Serial.println("\n==============================================");
   Serial.println("🐾 PurrFlow - Smart Pet Water Dispenser ESP32");

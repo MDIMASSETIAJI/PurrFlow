@@ -210,24 +210,42 @@ int readJerigenPercentage() {
 // ==========================================
 const int BOWL_CAPACITY_ML = 300;
 
+const bool SENSOR_BOWL_INVERTED = false;
+const int ADC_BOWL_DRY = 350;    // Di bawah 350 murni dianggap KERING (0%)
+const int ADC_BOWL_FULL = 2800;  // Nilai saat mangkuk terisi air 300 ml (100%)
+
+int readBowlRawADC() {
+  long total = 0;
+  for (int i = 0; i < 8; i++) {
+    total += analogRead(PIN_POT_BOWL);
+    delay(2);
+  }
+  return (int)(total / 8);
+}
+
 int readBowlPercentage() {
-  int sensorVal = analogRead(PIN_POT_BOWL); // ESP32 ADC: 0 - 4095
-  if (sensorVal < 100) return 0;
-  int pct = map(sensorVal, 100, 2500, 0, 100);
-  return constrain(pct, 0, 100);
+  int sensorVal = readBowlRawADC();
+  if (SENSOR_BOWL_INVERTED) {
+    if (sensorVal >= ADC_BOWL_FULL) return 0;
+    int pct = map(sensorVal, ADC_BOWL_FULL, ADC_BOWL_DRY, 0, 100);
+    return constrain(pct, 0, 100);
+  } else {
+    if (sensorVal <= ADC_BOWL_DRY) return 0;
+    int pct = map(sensorVal, ADC_BOWL_DRY, ADC_BOWL_FULL, 0, 100);
+    return constrain(pct, 0, 100);
+  }
 }
 
 int readBowlMl() {
-  int sensorVal = analogRead(PIN_POT_BOWL);
-  if (sensorVal < 100) return 0;
-  int ml = map(sensorVal, 100, 2500, 0, BOWL_CAPACITY_ML);
-  return constrain(ml, 0, BOWL_CAPACITY_ML);
+  int pct = readBowlPercentage();
+  return (pct * BOWL_CAPACITY_ML) / 100;
 }
 
 String readBowlStatus(int sensorVal) {
-  if (sensorVal < 100) return "Kering (Tidak ada air)";
-  if (sensorVal < 1200) return "Air Rendah";
-  if (sensorVal < 2000) return "Air Sedang";
+  int pct = readBowlPercentage();
+  if (pct == 0) return "Kering (Tidak ada air)";
+  if (pct <= 30) return "Air Rendah";
+  if (pct <= 80) return "Air Sedang";
   return "Air Penuh";
 }
 
@@ -238,8 +256,9 @@ void setup() {
   Serial.begin(115200);
   delay(100);
 
-  // Konfigurasi resolusi ADC ESP32 12-bit
+  // Konfigurasi resolusi ADC ESP32 12-bit & Attenuasi penuh (0 - 3.3V)
   analogReadResolution(12);
+  analogSetPinAttenuation(PIN_POT_BOWL, ADC_11db);
 
   Serial.println("\n==============================================");
   Serial.println("🐾 PurrFlow - Wokwi Simulation ESP32");
