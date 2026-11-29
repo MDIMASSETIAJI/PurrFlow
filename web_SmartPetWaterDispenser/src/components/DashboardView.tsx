@@ -64,7 +64,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     : Math.round((mangkukPct / 100) * 300);
 
   const isMangkukAman =
-    mangkukMl >= 90 &&
+    mangkukMl >= 200 &&
     !statusMangkukText.includes("RENDAH") &&
     !statusMangkukText.includes("KOSONG") &&
     !statusMangkukText.includes("KERING") &&
@@ -228,11 +228,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">
                   Kering (Tidak Ada Air)
                 </span>
-              ) : statusMangkukText.includes("RENDAH") || mangkukMl < 144 ? (
+              ) : statusMangkukText.includes("RENDAH") || mangkukMl < 200 ? (
                 <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
                   Air Rendah (Perlu Refill)
                 </span>
-              ) : statusMangkukText.includes("SEDANG") || mangkukMl < 240 ? (
+              ) : statusMangkukText.includes("SEDANG") || mangkukMl < 238 ? (
                 <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-sky-50 text-sky-700 border border-sky-200">
                   Air Sedang (Normal)
                 </span>
@@ -257,8 +257,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
               <div className="flex justify-between text-[10px] font-medium text-slate-400 px-0.5">
                 <span>0 ml (Kering)</span>
-                <span className={mangkukPct <= 30 ? "font-bold text-amber-600" : ""}>90 ml (Refill)</span>
-                <span>300 ml (Penuh)</span>
+                <span className={mangkukMl < 200 ? "font-bold text-amber-600" : ""}>200 ml (Refill ON)</span>
+                <span className={mangkukMl >= 238 ? "font-bold text-emerald-600" : ""}>238 ml (Penuh)</span>
               </div>
             </div>
 
@@ -312,7 +312,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 <span className={`font-bold ${isPump1On ? "text-emerald-700" : "text-slate-500"}`}>
                   {isPump1On ? "AKTIF (Mengisi Air)" : "STANDBY (Siaga)"}
                 </span>
-                <span className="text-[10px] text-slate-400">Auto: mangkuk ≤ 30%</span>
+                <span className="text-[10px] text-slate-400">Auto: mangkuk &lt; 200 ml</span>
               </div>
             </div>
 

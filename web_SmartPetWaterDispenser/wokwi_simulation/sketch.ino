@@ -312,19 +312,19 @@ void loop() {
       digitalWrite(PIN_BUZZER, LOW);
     }
 
-    // Otomasi Pompa Refill
+    // Otomasi Pompa Refill (< 200 ml ON, >= 238 ml OFF)
     if (!pump1ManualOverride) {
-      if (persenMangkuk <= 30 && volumeJerigen > 5) {
+      if ((mangkukMl < 200 || persenMangkuk < 67) && volumeJerigen > 5) {
         if (!pump1State) {
           pump1State = true;
           digitalWrite(PIN_PUMP, RELAY_ON);
-          Serial.println("ℹ️ [AUTO] Mangkuk rendah (<=30%): Pompa Refill ON");
+          Serial.println("ℹ️ [AUTO] Mangkuk rendah (< 200 ml): Pompa Refill ON");
         }
-      } else if (persenMangkuk >= 85 || volumeJerigen <= 5) {
+      } else if (mangkukMl >= 238 || volumeJerigen <= 5) {
         if (pump1State) {
           pump1State = false;
           digitalWrite(PIN_PUMP, RELAY_OFF);
-          Serial.println("ℹ️ [AUTO] Mangkuk penuh / Wadah kosong: Pompa Refill OFF");
+          Serial.println("ℹ️ [AUTO] Mangkuk penuh (>= 238 ml) / Wadah kosong: Pompa Refill OFF");
         }
       }
     }

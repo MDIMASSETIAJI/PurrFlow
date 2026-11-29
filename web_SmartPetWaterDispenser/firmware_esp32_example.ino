@@ -277,7 +277,7 @@ int readBowlMl() {
 String readBowlStatus(int nilaiMentah) {
   if (nilaiMentah < 100) {
     return "Kering (Tidak ada air)";
-  } else if (nilaiMentah < 1200) {
+  } else if (nilaiMentah < 1700) {
     return "Air Rendah";
   } else if (nilaiMentah < 2000) {
     return "Air Sedang";
@@ -390,19 +390,19 @@ void loop() {
     }
 
     // 3. Logika Otomatis Pompa 1 (Refill Mangkuk)
-    // Jika tidak sedang di-override manual dari web, isi otomatis saat mangkuk rendah (<= 30% atau <= 90 ml)
+    // Jika tidak sedang di-override manual dari web, isi otomatis saat mangkuk < 200 ml dan mati saat mangkuk >= 238 ml
     if (!pump1ManualOverride) {
-      if ((persenMangkuk <= 30 || adcMangkuk < 1200) && volumeJerigen > 5) {
+      if ((mangkukMl < 200 || adcMangkuk < 1700) && volumeJerigen > 5) {
         if (!pump1State) {
           pump1State = true;
           digitalWrite(PIN_PUMP1, RELAY_ON);
-          Serial.println("ℹ️ Mangkuk rendah (<=30% / <=90 ml): Pompa 1 aktif otomatis mengisi air...");
+          Serial.println("ℹ️ Mangkuk rendah (< 200 ml / ADC < 1700): Pompa 1 aktif otomatis mengisi air...");
         }
-      } else if (persenMangkuk >= 85 || adcMangkuk >= 2000 || volumeJerigen <= 5) {
+      } else if (mangkukMl >= 238 || adcMangkuk >= 2000 || volumeJerigen <= 5) {
         if (pump1State) {
           pump1State = false;
           digitalWrite(PIN_PUMP1, RELAY_OFF);
-          Serial.println("ℹ️ Mangkuk sudah aman / Jerigen kosong: Pompa 1 dinonaktifkan.");
+          Serial.println("ℹ️ Mangkuk sudah aman (>= 238 ml / ADC >= 2000) / Jerigen kosong: Pompa 1 dinonaktifkan.");
         }
       }
     }
