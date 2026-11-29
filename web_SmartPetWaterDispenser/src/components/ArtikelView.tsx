@@ -160,7 +160,7 @@ export const ArtikelView: React.FC = () => {
             <div className="border-l-2 border-slate-300 pl-4 py-1">
               <strong className="text-slate-900">A. Pompa 1 (GPIO 27 — Auto-Refill Mangkuk):</strong>
               <p className="mt-1 text-slate-600">
-                Berfungsi memindahkan air dari tandon jerigen ke mangkuk minum. Pompa akan menyala otomatis jika air mangkuk &lt; 200 ml (ADC &lt; 1700) dan volume tangki cadangan &gt; 5%. Pompa otomatis mati jika air mangkuk &ge; 238 ml (ADC &ge; 2000) atau volume cadangan &le; 5% (proteksi anti-dry-run). Status otomatis dapat dikesampingkan sewaktu-waktu oleh perintah <em>manual override</em> via web dashboard.
+                Berfungsi memindahkan air dari tandon jerigen ke mangkuk minum. Pompa akan menyala otomatis jika air mangkuk &le; 30% (ADC &le; 1200) dan volume tangki cadangan &gt; 5%. Pompa otomatis mati jika air mangkuk &ge; 85% (ADC &ge; 2000) atau volume cadangan &le; 5% (proteksi anti-dry-run). Status otomatis dapat dikesampingkan sewaktu-waktu oleh perintah <em>manual override</em> via web dashboard.
               </p>
             </div>
 
@@ -297,7 +297,7 @@ export const ArtikelView: React.FC = () => {
             <div className="border-l-2 border-slate-200 pl-4 py-1">
               <strong className="text-slate-900">2. Stabilisasi Pembacaan Sensor ADC:</strong>
               <p className="text-slate-600 mt-1">
-                Riak air dari pompa sirkulasi menyebabkan pembacaan analog berfluktuasi. Diterapkan filter rata-rata bergerak (*moving average*) dan jarak histeresis yang tegas: pompa aktif saat air mangkuk &lt; 200 ml (ADC &lt; 1700) dan mati saat air mangkuk &ge; 238 ml (ADC &ge; 2000).
+                Riak air dari pompa sirkulasi menyebabkan pembacaan analog berfluktuasi. Diterapkan filter rata-rata bergerak (*moving average*) 10 sampel dan jarak histeresis yang tegas: pompa aktif saat ADC &le; 1200 dan mati saat ADC &ge; 2000.
               </p>
             </div>
 

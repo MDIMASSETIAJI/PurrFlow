@@ -153,10 +153,10 @@ $$\text{volumeCadanganMl} = \text{round}\left(\frac{\text{persenTangki}}{100} \t
 Pada tahap awal, dilakukan pengujian karakteristik sensor secara mandiri di laboratorium:
 - **Sensor Ultrasonik SRF05**: Dipilih dibanding HC-SR04 standar karena memiliki akurasi jarak yang lebih stabil serta mendukung tegangan operasional yang fleksibel. Menggunakan pin `Trig` pada GPIO 21 dan `Echo` pada GPIO 18. Pin `OUT` dibiarkan terbuka (*floating*) untuk mengaktifkan mode dual-pin standar.
 - **Sensor Water Level Merah**: Menggunakan pembacaan resistif konduktif dengan ADC ESP32 (0–4095). Dilakukan kalibrasi nilai pembacaan:
-  - $\text{ADC} < 100$: Mangkuk kosong (0%).
-  - $100 \le \text{ADC} < 1700$: Mangkuk rendah / kritis ($< 200\text{ ml}$), memicu Pompa 1 Refill ON otomatis.
-  - $1700 \le \text{ADC} < 2000$: Level sedang normal ($200\text{ ml} - 238\text{ ml}$).
-  - $\text{ADC} \ge 2000$: Mangkuk terisi penuh / aman ($\ge 238\text{ ml}$ s.d. $300\text{ ml}$), memicu Pompa 1 Refill OFF otomatis.
+  - $\text{ADC} < 500$: Mangkuk kosong (0%).
+  - $500 \le \text{ADC} < 1200$: Mangkuk rendah / kritis ($\le 30\%$).
+  - $1200 \le \text{ADC} < 2000$: Level sedang.
+  - $\text{ADC} \ge 2000$: Mangkuk terisi penuh ($85\% - 100\%$, setara 250–300 ml).
 
 ---
 
@@ -274,10 +274,10 @@ flowchart TD
     AlarmOff --> CheckOverride
 
     CheckOverride -- "Ya" --> KeepManual["Pertahankan Status Manual Pompa 1"] --> BuildJson
-    CheckOverride -- "Tidak (Otomatis)" --> CheckBowlLow{"Mangkuk Rendah?<br/>(mangkukMl < 200 ml / ADC < 1700)<br/>DAN volumeJerigen > 5%"}
+    CheckOverride -- "Tidak (Otomatis)" --> CheckBowlLow{"Mangkuk Rendah?<br/>(persenMangkuk <= 30% / ADC < 1200)<br/>DAN volumeJerigen > 5%"}
 
     CheckBowlLow -- "Ya" --> Pump1On["Nyalakan Pompa 1 Refill<br/>(digitalWrite PIN_PUMP1, LOW)"] --> BuildJson
-    CheckBowlLow -- "Tidak" --> CheckBowlFull{"Mangkuk Cukup / Tangki Kosong?<br/>(mangkukMl >= 238 ml / ADC >= 2000)<br/>ATAU volumeJerigen <= 5%"}
+    CheckBowlLow -- "Tidak" --> CheckBowlFull{"Mangkuk Penuh / Tangki Kosong?<br/>(persenMangkuk >= 85% / ADC >= 2000)<br/>ATAU volumeJerigen <= 5%"}
 
     CheckBowlFull -- "Ya" --> Pump1Off["Matikan Pompa 1 Refill<br/>(digitalWrite PIN_PUMP1, HIGH)"] --> BuildJson
     CheckBowlFull -- "Tidak" --> KeepPump1["Pertahankan Status Pompa 1 Terakhir"] --> BuildJson
