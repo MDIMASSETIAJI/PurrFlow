@@ -73,6 +73,7 @@ function broadcastTelemetry() {
     volume_ml: Math.round((volumeJerigen / 100) * 9262), // Kapasitas wadah persegi 9.262 ml (9,26 L ~ 9,3 L)
     status_mangkuk: statusMangkuk,
     persen_mangkuk: persenMangkuk,
+    mangkuk_ml: Math.round((persenMangkuk / 100) * 576), // Kapasitas mangkuk 576 ml (16 x 8 x 4,5 cm)
     pompa: pompa1,
     pompa1: pompa1,
     timestamp: new Date().toLocaleTimeString("id-ID"),

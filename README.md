@@ -14,7 +14,7 @@
 
 1. **Pemantauan Level Air Ganda (*Dual Monitoring*)**:
    - **Tangki Cadangan Utama (9,26 L)**: Diukur secara presisi tanpa kontak langsung menggunakan **Sensor Ultrasonik HY-SRF05**.
-   - **Mangkuk Minum Terbuka (300 ml)**: Diukur menggunakan **Sensor Resistif Water Level Merah** (ADC 12-bit).
+   - **Mangkuk Minum Terbuka (576 ml, 16x8x4,5 cm)**: Diukur menggunakan **Sensor Resistif Water Level Merah** (ADC 12-bit).
 2. **Sistem Aktuator Dual Pompa**:
    - **Pompa 1 (GPIO 27 - Auto Refill)**: Otomatis mengisi mangkuk saat air $\le 30\%$ dan berhenti saat $\ge 85\%$. Memiliki proteksi *anti-dry-run* (tidak menyala bila tangki cadangan $\le 5\%$) dan switch *manual override* via web.
    - **Pompa 2 (GPIO 26 - Air Mancur Sirkulasi)**: Otomatis menyala sejak ESP32 dinyalakan (**Default: ALWAYS ON**) untuk menarik nafsu minum hewan, dengan kendali saklar manual via dashboard.

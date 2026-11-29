@@ -36,7 +36,7 @@ export const ArtikelView: React.FC = () => {
           </h2>
           
           <div className="border-l-4 border-sky-500 pl-4 py-1 italic text-slate-600 text-sm leading-relaxed text-justify bg-sky-50/30 rounded-r-xl">
-            Kesehatan hewan peliharaan (kucing dan anjing) sangat bergantung pada asupan hidrasi harian yang cukup dan higienis. Kendala klasik yang dihadapi pemilik adalah kelalaian mengisi ulang air, wadah air yang kotor akibat genangan statis, serta ketiadaan pemantauan sisa volume tangki cadangan saat pemilik bepergian. Proyek <strong>PurrFlow</strong> dikembangkan sebagai solusi otomasi dispenser air terpadu dengan arsitektur dua wadah: Tangki Cadangan berkapasitas 9,26 L dan Mangkuk Minum 300 ml. Sistem mengintegrasikan mikrokontroler ESP32, dual pompa celup 5V (otomasi refill dan sirkulasi air mancur), sistem alarm fisik (LED dwi-warna & buzzer) pada level kritis &le; 20%, protokol komunikasi MQTT HiveMQ, serta antarmuka web Next.js dengan penyimpanan data lokal SQLite.
+            Kesehatan hewan peliharaan (kucing dan anjing) sangat bergantung pada asupan hidrasi harian yang cukup dan higienis. Kendala klasik yang dihadapi pemilik adalah kelalaian mengisi ulang air, wadah air yang kotor akibat genangan statis, serta ketiadaan pemantauan sisa volume tangki cadangan saat pemilik bepergian. Proyek <strong>PurrFlow</strong> dikembangkan sebagai solusi otomasi dispenser air terpadu dengan arsitektur dua wadah: Tangki Cadangan berkapasitas 9,26 L dan Mangkuk Minum 576 ml. Sistem mengintegrasikan mikrokontroler ESP32, dual pompa celup 5V (otomasi refill dan sirkulasi air mancur), sistem alarm fisik (LED dwi-warna & buzzer) pada level kritis &le; 20%, protokol komunikasi MQTT HiveMQ, serta antarmuka web Next.js dengan penyimpanan data lokal SQLite.
           </div>
         </section>
 
@@ -105,7 +105,7 @@ export const ArtikelView: React.FC = () => {
                 <tr>
                   <td className="py-2.5 px-3 font-bold text-slate-900">Sensor Water Level</td>
                   <td className="py-2.5 px-3 font-mono text-sky-700">Resistif Merah (GPIO 34 ADC)</td>
-                  <td className="py-2.5 px-3">Pengukuran ketinggian analog mangkuk minum (0 - 300 ml)</td>
+                  <td className="py-2.5 px-3">Pengukuran ketinggian analog mangkuk minum (0 - 576 ml)</td>
                 </tr>
                 <tr>
                   <td className="py-2.5 px-3 font-bold text-slate-900">Relay Pompa 1 (Refill)</td>
@@ -142,6 +142,19 @@ export const ArtikelView: React.FC = () => {
           <p className="text-xs text-slate-600">
             <strong>Kalibrasi Sensor Ultrasonik:</strong> Jarak pantul 3 cm dikonfigurasi sebagai kondisi 100% penuh, dan jarak pantul 22 cm dikonfigurasi sebagai kondisi 0% kosong.
           </p>
+
+          <h3 className="text-sm font-bold text-slate-900 pt-3">
+            Perhitungan Geometri Wadah Mangkuk Minum (Balok Persegi Panjang)
+          </h3>
+          <p className="text-sm text-slate-700 text-justify">
+            Wadah minum hewan peliharaan berbentuk balok persegi panjang dengan panjang <span className="font-mono font-semibold">p = 16 cm</span>, lebar <span className="font-mono font-semibold">l = 8 cm</span>, dan tinggi wadah <span className="font-mono font-semibold">t = 4,5 cm</span>.
+          </p>
+
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 font-mono text-xs text-slate-800 space-y-1">
+            <div>Luas Alas (A) = p &times; l = 16 &times; 8 = 128 cm&sup2;</div>
+            <div>V_maks = A &times; t = 128 &times; 4,5 = <span className="font-bold text-sky-700">576 cm&sup3; = 576 ml</span></div>
+            <div>Level Refill (&le; 30%) = 173 ml (ketinggian air &approx; 1,35 cm) | Level Penuh (&ge; 85%) = 490 ml (ketinggian air &approx; 3,8 cm)</div>
+          </div>
         </section>
 
         {/* ======================================================== */}

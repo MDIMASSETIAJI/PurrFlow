@@ -250,9 +250,10 @@ int readJerigenPercentage() {
 
 // ==========================================
 // 8. PEMBACAAN SENSOR WATER LEVEL (Air Mangkuk - Mililiter & Persen)
-// Kapasitas Mangkuk Kucing Standar = 300 ml
+// Wadah Mangkuk: Panjang = 16 cm, Lebar = 8 cm, Tinggi = 4.5 cm
+// Volume Maksimal = 16 x 8 x 4.5 = 576 cm³ = 576 ml
 // ==========================================
-const int BOWL_CAPACITY_ML = 300; // Kapasitas mangkuk penuh = 300 ml
+const int BOWL_CAPACITY_ML = 576; // Kapasitas mangkuk penuh = 576 ml
 
 // PENGATURAN KALIBRASI HARDWARE SENSOR MANGKUK:
 // 1. SENSOR_BOWL_INVERTED:
@@ -264,7 +265,7 @@ const bool SENSOR_BOWL_INVERTED = false;
 //    - ADC_BOWL_DRY  : Toleransi nilai ADC saat mangkuk kosong (misal noise 0 - 350 dianggap 0%)
 //    - ADC_BOWL_FULL : Nilai ADC saat mangkuk terendam air penuh
 const int ADC_BOWL_DRY = 350;    // Di bawah 350 murni dianggap KERING (0%)
-const int ADC_BOWL_FULL = 2800;  // Nilai saat mangkuk terisi air 300 ml (100%)
+const int ADC_BOWL_FULL = 2800;  // Nilai saat mangkuk terisi air penuh (100% / 576 ml)
 
 // Fungsi membaca nilai ADC dengan filter rata-rata (Oversampling 8x agar pembacaan stabil & bebas noise)
 int readBowlRawADC() {
@@ -455,7 +456,7 @@ void sendTelemetryNow() {
 
   doc["volume_jerigen"] = volumeJerigen;
   doc["volume_ml"] = (volumeJerigen * 9262) / 100; // Kapasitas 9.262 ml (9,26 Liter ~ 9,3 L)
-  doc["mangkuk_ml"] = mangkukMl;                   // Volume mangkuk dalam mililiter (0 - 300 ml)
+  doc["mangkuk_ml"] = mangkukMl;                   // Volume mangkuk dalam mililiter (0 - 576 ml)
   doc["persen_mangkuk"] = persenMangkuk;           // Persen air mangkuk (0 - 100%)
   doc["status_mangkuk"] = statusMangkuk;           // Status teks mangkuk
   doc["adc_mangkuk"] = adcMangkuk;                 // Nilai mentah ADC (0 - 4095)

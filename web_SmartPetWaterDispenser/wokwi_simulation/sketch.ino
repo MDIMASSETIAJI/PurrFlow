@@ -206,13 +206,14 @@ int readJerigenPercentage() {
 
 // ==========================================
 // 8. PEMBACAAN SENSOR AIR MANGKUK (POTENSIOMETER GPIO 34)
-// Kapasitas Mangkuk Kucing Standar = 300 ml
+// Wadah Mangkuk: Panjang = 16 cm, Lebar = 8 cm, Tinggi = 4.5 cm
+// Volume Maksimal = 16 x 8 x 4.5 = 576 cm³ = 576 ml
 // ==========================================
-const int BOWL_CAPACITY_ML = 300;
+const int BOWL_CAPACITY_ML = 576;
 
 const bool SENSOR_BOWL_INVERTED = false;
 const int ADC_BOWL_DRY = 350;    // Di bawah 350 murni dianggap KERING (0%)
-const int ADC_BOWL_FULL = 2800;  // Nilai saat mangkuk terisi air 300 ml (100%)
+const int ADC_BOWL_FULL = 2800;  // Nilai saat mangkuk terisi air 576 ml (100%)
 
 int readBowlRawADC() {
   long total = 0;
@@ -370,7 +371,7 @@ void sendTelemetryNow() {
 
   doc["volume_jerigen"] = volumeJerigen;
   doc["volume_ml"] = (volumeJerigen * 9262) / 100; // Kapasitas Wadah 9,26 L (9.262 ml)
-  doc["mangkuk_ml"] = mangkukMl;                   // Volume mangkuk dalam mililiter (0 - 300 ml)
+  doc["mangkuk_ml"] = mangkukMl;                   // Volume mangkuk dalam mililiter (0 - 576 ml)
   doc["persen_mangkuk"] = persenMangkuk;           // Persentase air mangkuk (0 - 100%)
   doc["status_mangkuk"] = statusMangkuk;           // Status teks mangkuk
   doc["adc_mangkuk"] = rawBowl;                    // ADC mentah

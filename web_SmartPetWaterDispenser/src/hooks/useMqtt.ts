@@ -114,7 +114,7 @@ export function useMqtt() {
             } else if (typeof parsed.mangkuk_persen !== "undefined") {
               computedPersenMangkuk = Number(parsed.mangkuk_persen);
             } else if (typeof parsed.mangkuk_ml !== "undefined") {
-              computedPersenMangkuk = Math.round((Number(parsed.mangkuk_ml) / 300) * 100);
+              computedPersenMangkuk = Math.round((Number(parsed.mangkuk_ml) / 576) * 100);
             } else if (rawMangkukStr.includes("KERING") || rawMangkukStr.includes("KOSONG")) {
               computedPersenMangkuk = 0;
             } else if (rawMangkukStr.includes("RENDAH")) {
@@ -153,7 +153,7 @@ export function useMqtt() {
               ? Number(parsed.mangkuk_ml)
               : typeof parsed.volume_mangkuk_ml !== "undefined"
               ? Number(parsed.volume_mangkuk_ml)
-              : Math.round((finalPersenMangkuk / 100) * 300);
+              : Math.round((finalPersenMangkuk / 100) * 576);
 
             return {
               volume_jerigen: Math.min(100, Math.max(0, volume)),
@@ -162,7 +162,7 @@ export function useMqtt() {
                 : Math.round((volume / 100) * 9262),
               status_mangkuk: rawMangkukStr,
               persen_mangkuk: finalPersenMangkuk,
-              mangkuk_ml: Math.min(300, Math.max(0, computedMangkukMl)),
+              mangkuk_ml: Math.min(576, Math.max(0, computedMangkukMl)),
               pompa1_status: p1,
               pompa2_status: p2,
               last_updated: new Date().toLocaleTimeString("id-ID"),
