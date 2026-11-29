@@ -12,7 +12,7 @@
 Kesehatan hewan peliharaan (kucing dan anjing) sangat bergantung pada asupan hidrasi harian yang cukup dan higienis. Kendala umum yang dihadapi pemilik hewan adalah kelalaian mengisi ulang air secara berkala, wadah air yang kotor akibat genangan statis, serta ketiadaan pemantauan sisa air pada wadah cadangan saat pemilik berada di luar rumah. 
 
 Proyek **PurrFlow (Smart Pet Water Dispenser)** dikembangkan untuk menyelesaikan permasalahan tersebut melalui pendekatan *Internet of Things (IoT)* end-to-end. Sistem mengintegrasikan:
-1. **Mikrokontroler ESP32** sebagai pengendali lokal berbasis sensor level ganda (*Ultrasonik SRF05* pada tangki cadangan 9,26 L dan *Resistive Water Level* pada mangkuk minum 576 ml [16x8x4,5 cm]).
+1. **Mikrokontroler ESP32** sebagai pengendali lokal berbasis sensor level ganda (*Ultrasonik SRF05* pada tangki cadangan 9,26 L dan *Resistive Water Level* pada mangkuk minum 300 ml).
 2. **Sistem Aktuator Dual Pompa Submersible**: Pompa 1 untuk *Auto-Refill* mangkuk dan Pompa 2 untuk sirkulasi dinamis *Air Mancur*.
 3. **Mekanisme Alarm Fisik**: Kombinasi LED Dwi-Warna dan Buzzer aktif berbasis ambang batas kritis volume air ($\le 20\%$).
 4. **Protokol MQTT HiveMQ**: Jalur komunikasi dua arah berlatensi rendah untuk telemetri sensor dan kontrol manual jarak jauh.
@@ -156,7 +156,7 @@ Pada tahap awal, dilakukan pengujian karakteristik sensor secara mandiri di labo
   - $\text{ADC} < 500$: Mangkuk kosong (0%).
   - $500 \le \text{ADC} < 1200$: Mangkuk rendah / kritis ($\le 30\%$).
   - $1200 \le \text{ADC} < 2000$: Level sedang.
-  - $\text{ADC} \ge 2000$: Mangkuk terisi penuh ($85\% - 100\%$, setara 490–576 ml).
+  - $\text{ADC} \ge 2000$: Mangkuk terisi penuh ($85\% - 100\%$, setara 250–300 ml).
 
 ---
 
@@ -282,7 +282,7 @@ flowchart TD
     CheckBowlFull -- "Ya" --> Pump1Off["Matikan Pompa 1 Refill<br/>(digitalWrite PIN_PUMP1, HIGH)"] --> BuildJson
     CheckBowlFull -- "Tidak" --> KeepPump1["Pertahankan Status Pompa 1 Terakhir"] --> BuildJson
 
-    BuildJson["Kemas Data JSON Telemetri:<br/>• volume_jerigen & volume_ml (9,3L)<br/>• mangkuk_ml (576 ml) & persen_mangkuk<br/>• status_mangkuk & status kedua pompa"]
+    BuildJson["Kemas Data JSON Telemetri:<br/>• volume_jerigen & volume_ml (9,3L)<br/>• mangkuk_ml (300 ml) & persen_mangkuk<br/>• status_mangkuk & status kedua pompa"]
     
     BuildJson --> PublishMqtt["Publish MQTT ke Topik:<br/>purrflow/petwater/telemetry"]
     PublishMqtt --> PrintSerial["Cetak Diagnostik ke Serial Monitor"]

@@ -3,7 +3,7 @@ export interface TelemetryData {
   volume_ml?: number; // Estimasi dalam mililiter (0 - 9262 ml)
   status_mangkuk: "PENUH" | "NORMAL" | "RENDAH" | "KOSONG" | "AMAN" | "KERING" | string;
   persen_mangkuk?: number; // Persentase air mangkuk (0 - 100%)
-  mangkuk_ml?: number; // Volume air mangkuk dalam mililiter (0 - 576 ml)
+  mangkuk_ml?: number; // Volume air mangkuk dalam mililiter (0 - 300 ml)
   pompa1_status: "ON" | "OFF" | boolean; // Status Pompa Refill
   pompa2_status?: "ON" | "OFF" | boolean; // Opsional
   last_updated?: string;

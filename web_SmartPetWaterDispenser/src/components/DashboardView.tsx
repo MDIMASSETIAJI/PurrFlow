@@ -60,11 +60,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     ? Math.min(100, Math.max(0, telemetry.persen_mangkuk))
     : 0;
   const mangkukMl = typeof telemetry.mangkuk_ml !== "undefined"
-    ? Math.min(576, Math.max(0, telemetry.mangkuk_ml))
-    : Math.round((mangkukPct / 100) * 576);
+    ? Math.min(300, Math.max(0, telemetry.mangkuk_ml))
+    : Math.round((mangkukPct / 100) * 300);
 
   const isMangkukAman =
-    mangkukMl >= 173 &&
+    mangkukMl >= 90 &&
     !statusMangkukText.includes("RENDAH") &&
     !statusMangkukText.includes("KOSONG") &&
     !statusMangkukText.includes("KERING") &&
@@ -215,7 +215,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 {mangkukMl} ml
               </span>
               <span className="text-xs font-bold text-slate-600 -mt-0.5">
-                {mangkukMl} / 576 ml ({mangkukPct}%)
+                {mangkukMl} / 300 ml ({mangkukPct}%)
               </span>
             </div>
 
@@ -224,15 +224,15 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">
                   Menunggu Sensor Mangkuk
                 </span>
-              ) : statusMangkukText.includes("KERING") || mangkukMl < 20 ? (
+              ) : statusMangkukText.includes("KERING") || mangkukMl < 12 ? (
                 <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">
                   Kering (Tidak Ada Air)
                 </span>
-              ) : statusMangkukText.includes("RENDAH") || mangkukMl < 173 ? (
+              ) : statusMangkukText.includes("RENDAH") || mangkukMl < 144 ? (
                 <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
                   Air Rendah (Perlu Refill)
                 </span>
-              ) : statusMangkukText.includes("SEDANG") || mangkukMl < 460 ? (
+              ) : statusMangkukText.includes("SEDANG") || mangkukMl < 240 ? (
                 <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-sky-50 text-sky-700 border border-sky-200">
                   Air Sedang (Normal)
                 </span>
@@ -257,13 +257,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
               <div className="flex justify-between text-[10px] font-medium text-slate-400 px-0.5">
                 <span>0 ml (Kering)</span>
-                <span className={mangkukPct <= 30 ? "font-bold text-amber-600" : ""}>173 ml (Refill)</span>
-                <span>576 ml (Penuh)</span>
+                <span className={mangkukPct <= 30 ? "font-bold text-amber-600" : ""}>90 ml (Refill)</span>
+                <span>300 ml (Penuh)</span>
               </div>
             </div>
 
             <span className="text-[11px] text-slate-400 mt-2">
-              Kapasitas Wadah Persegi 576 ml (16 &times; 8 &times; 4,5 cm)
+              Kapasitas Mangkuk 300 ml (Sensor Water Level)
             </span>
           </div>
 
