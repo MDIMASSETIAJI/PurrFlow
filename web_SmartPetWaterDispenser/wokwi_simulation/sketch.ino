@@ -112,15 +112,16 @@ void callback(char* topic, byte* payload, unsigned int length) {
 
   // Perintah Kontrol Pompa Refill
   if (String(topic) == TOPIC_CONTROL_PUMP1) {
-    pump1ManualOverride = true;
     if (message == "ON") {
+      pump1ManualOverride = true;
       pump1State = true;
       digitalWrite(PIN_PUMP, RELAY_ON);
-      Serial.println("⚡ [RELAY GPIO 27] Pompa Refill DINYALAKAN (Motor Berputar)!");
+      Serial.println("⚡ [RELAY GPIO 27] Pompa Refill DINYALAKAN (Manual ON)!");
     } else if (message == "OFF") {
+      pump1ManualOverride = false; // Kembalikan ke mode otomatis saat dimatikan manual
       pump1State = false;
       digitalWrite(PIN_PUMP, RELAY_OFF);
-      Serial.println("🛑 [RELAY GPIO 27] Pompa Refill DIMATIKAN!");
+      Serial.println("🛑 [RELAY GPIO 27] Pompa Refill DIMATIKAN (Manual OFF)!");
     }
     sendTelemetryNow();
   }
@@ -312,19 +313,23 @@ void loop() {
       digitalWrite(PIN_BUZZER, LOW);
     }
 
-    // Otomasi Pompa Refill (< 200 ml ON, >= 238 ml OFF)
-    if (!pump1ManualOverride) {
+    // Otomasi & Proteksi Pompa Refill Anti-Meluap
+    // A. Proteksi Prioritas (Berlaku baik Manual maupun Otomatis):
+    if (mangkukMl >= 238 || volumeJerigen <= 5) {
+      if (pump1State) {
+        pump1State = false;
+        pump1ManualOverride = false; // Reset override manual kembali ke mode otomatis
+        digitalWrite(PIN_PUMP, RELAY_OFF);
+        Serial.println("🛑 [AUTO-CUTOFF] Mangkuk >= 238 ml / Wadah kosong: Pompa Refill MATI!");
+      }
+    }
+    // B. Logika Otomatis saat mangkuk rendah:
+    else if (!pump1ManualOverride) {
       if ((mangkukMl < 200 || persenMangkuk < 67) && volumeJerigen > 5) {
         if (!pump1State) {
           pump1State = true;
           digitalWrite(PIN_PUMP, RELAY_ON);
           Serial.println("ℹ️ [AUTO] Mangkuk rendah (< 200 ml): Pompa Refill ON");
-        }
-      } else if (mangkukMl >= 238 || volumeJerigen <= 5) {
-        if (pump1State) {
-          pump1State = false;
-          digitalWrite(PIN_PUMP, RELAY_OFF);
-          Serial.println("ℹ️ [AUTO] Mangkuk penuh (>= 238 ml) / Wadah kosong: Pompa Refill OFF");
         }
       }
     }

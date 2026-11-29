@@ -124,15 +124,16 @@ void callback(char* topic, byte* payload, unsigned int length) {
 
   // Perintah Kontrol Pompa Refill (GPIO 27)
   if (String(topic) == TOPIC_CONTROL_PUMP1) {
-    pump1ManualOverride = true;
     if (message == "ON") {
+      pump1ManualOverride = true;
       pump1State = true;
       digitalWrite(PIN_PUMP, RELAY_ON);
-      Serial.println("⚡ [RELE GPIO 27] Pompa Refill DINYALAKAN (Sinyal: LOW) -> Pompa Mengalir!");
+      Serial.println("⚡ [RELE GPIO 27] Pompa Refill DINYALAKAN (Manual ON) -> Pompa Mengalir!");
     } else if (message == "OFF") {
+      pump1ManualOverride = false; // Kembalikan ke mode otomatis saat dimatikan manual
       pump1State = false;
       digitalWrite(PIN_PUMP, RELAY_OFF);
-      Serial.println("🛑 [RELE GPIO 27] Pompa Refill DIMATIKAN (Sinyal: HIGH) -> Pompa Berhenti!");
+      Serial.println("🛑 [RELE GPIO 27] Pompa Refill DIMATIKAN (Manual OFF) -> Pompa Berhenti!");
     }
     // Langsung kirim konfirmasi telemetri instan ke Web
     sendTelemetryNow();
@@ -389,20 +390,24 @@ void loop() {
       digitalWrite(PIN_BUZZER, LOW);
     }
 
-    // 3. Logika Otomatis Pompa 1 (Refill Mangkuk)
-    // Jika tidak sedang di-override manual dari web, isi otomatis saat mangkuk < 200 ml dan mati saat mangkuk >= 238 ml
-    if (!pump1ManualOverride) {
+    // 3. Logika Pompa 1 (Refill Mangkuk) & Proteksi Anti-Meluap (Anti-Overflow)
+    // A. PROTEKSI PRIORITAS (Berlaku baik Mode Manual maupun Otomatis):
+    // Jika mangkuk sudah mencapai batas aman/penuh (>= 238 ml / ADC >= 2000) ATAU tangki jerigen habis (<= 5%)
+    if (mangkukMl >= 238 || adcMangkuk >= 2000 || volumeJerigen <= 5) {
+      if (pump1State) {
+        pump1State = false;
+        pump1ManualOverride = false; // Reset override manual kembali ke otomatis
+        digitalWrite(PIN_PUMP1, RELAY_OFF);
+        Serial.println("🛑 [AUTO-CUTOFF] Mangkuk sudah mencapai batas aman (>= 238 ml / ADC >= 2000): Pompa 1 OTOMATIS DIMATIKAN untuk mencegah air meluap!");
+      }
+    }
+    // B. LOGIKA PENGISIAN OTOMATIS (Saat mangkuk surut & tidak sedang override manual):
+    else if (!pump1ManualOverride) {
       if ((mangkukMl < 200 || adcMangkuk < 1700) && volumeJerigen > 5) {
         if (!pump1State) {
           pump1State = true;
           digitalWrite(PIN_PUMP1, RELAY_ON);
           Serial.println("ℹ️ Mangkuk rendah (< 200 ml / ADC < 1700): Pompa 1 aktif otomatis mengisi air...");
-        }
-      } else if (mangkukMl >= 238 || adcMangkuk >= 2000 || volumeJerigen <= 5) {
-        if (pump1State) {
-          pump1State = false;
-          digitalWrite(PIN_PUMP1, RELAY_OFF);
-          Serial.println("ℹ️ Mangkuk sudah aman (>= 238 ml / ADC >= 2000) / Jerigen kosong: Pompa 1 dinonaktifkan.");
         }
       }
     }
