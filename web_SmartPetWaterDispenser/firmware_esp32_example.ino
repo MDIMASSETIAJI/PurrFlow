@@ -130,10 +130,10 @@ void callback(char* topic, byte* payload, unsigned int length) {
       digitalWrite(PIN_PUMP, RELAY_ON);
       Serial.println("⚡ [RELE GPIO 27] Pompa Refill DINYALAKAN (Manual ON) -> Pompa Mengalir!");
     } else if (message == "OFF") {
-      pump1ManualOverride = false; // Kembalikan ke mode otomatis saat dimatikan manual
+      pump1ManualOverride = true; // Paksa OFF: tahan mode otomatis agar pompa tidak nyala lagi meski air < batas
       pump1State = false;
       digitalWrite(PIN_PUMP, RELAY_OFF);
-      Serial.println("🛑 [RELE GPIO 27] Pompa Refill DIMATIKAN (Manual OFF) -> Pompa Berhenti!");
+      Serial.println("🛑 [RELE GPIO 27] Pompa Refill DIPAKSA MATI (Manual OFF) -> Pompa Berhenti!");
     }
     // Langsung kirim konfirmasi telemetri instan ke Web
     sendTelemetryNow();
